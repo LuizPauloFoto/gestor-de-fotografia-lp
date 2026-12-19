@@ -69,6 +69,10 @@ Section "Instalar"
   WriteRegStr HKCU "${UNKEY}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "${UNKEY}" "UninstallString" '"$INSTDIR\Desinstalar.exe"'
   WriteRegDWORD HKCU "${UNKEY}" "NoModify" 1
+  WriteRegStr HKCU "${UNKEY}" "QuietUninstallString" '"$INSTDIR\Desinstalar.exe" /S'
+  WriteRegStr HKCU "${UNKEY}" "URLInfoAbout" "https://github.com/LuizPauloFoto/gestor-de-fotografia-lp"
+  SectionGetSize 0 $0
+  WriteRegDWORD HKCU "${UNKEY}" "EstimatedSize" $0
   WriteRegDWORD HKCU "${UNKEY}" "NoRepair" 1
 SectionEnd
 
