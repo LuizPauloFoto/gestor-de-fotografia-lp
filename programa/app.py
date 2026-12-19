@@ -47,7 +47,7 @@ from pathlib import Path
 from urllib.parse import urlparse, unquote, parse_qs
 
 BASE = Path(__file__).resolve().parent
-VERSAO = "1.0.0"
+VERSAO = "1.0.1"
 GITHUB_REPO = "LuizPauloFoto/gestor-de-fotografia-lp"
 GITHUB_RAW = os.environ.get("GESTAO_GITHUB_RAW") or f"https://raw.githubusercontent.com/{GITHUB_REPO}/HEAD/atualizacao/"
 # Instalado pelo Setup.exe: o Python fica em ..\python e os dados do usuário em %APPDATA%

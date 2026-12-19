@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "file": "Gestao-Casamentos-atualizacao.zip",
-  "notes": "Primeira versão com instalador e atualização pelo GitHub."
+  "notes": "Número da versão no topo: clique para atualizar. Desinstalador mantém só o backup."
 }

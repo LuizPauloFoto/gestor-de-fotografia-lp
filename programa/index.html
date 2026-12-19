@@ -111,6 +111,9 @@
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Great+Vibes&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
 <style>
+.vbadge{border:1px solid var(--ln);background:transparent;color:var(--mut);border-radius:999px;padding:2px 9px;font-size:12px;cursor:pointer;margin-left:6px;white-space:nowrap}
+.vbadge.nova{border-color:var(--ac,#22d3c8);color:var(--ac,#22d3c8);font-weight:700;animation:vbp 1.6s ease-in-out infinite}
+@keyframes vbp{50%{box-shadow:0 0 0 4px rgba(34,211,200,.18)}}
 :root{--bg:#EEF2F1;--sf:#FFFFFF;--ink:#17302F;--mut:#5F7371;--ln:#D5DEDC;--ac:#0E6B74;--acs:#DDF0F1;--wn:#9A6700;--wns:#FFF1CC;--er:#B42318;--ers:#FDE4E1;--ok:#1B7F4B;--oks:#DDF3E6;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1B1B;--sf:#182827;--ink:#E3EEEC;--mut:#93ABA8;--ln:#2B4140;--ac:#5CC4CE;--acs:#16393C;--wn:#F0B84A;--wns:#3A2F10;--er:#FF8E82;--ers:#40201C;--ok:#6FD39A;--oks:#183A28;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0F1B1B;--sf:#182827;--ink:#E3EEEC;--mut:#93ABA8;--ln:#2B4140;--ac:#5CC4CE;--acs:#16393C;--wn:#F0B84A;--wns:#3A2F10;--er:#FF8E82;--ers:#40201C;--ok:#6FD39A;--oks:#183A28;color-scheme:dark}
@@ -514,7 +517,7 @@ button.vdman{width:100%;flex-direction:row!important;align-items:center;gap:14px
 </style>
 </head>
 <body class="neon">
-<header id="top"><div class="bar"><span class="brand" id="brand">📸 Luiz Paulo</span><div class="search"><input id="busca" type="search" placeholder="Buscar casal…" autocomplete="off" aria-label="Buscar casamento"><svg class="si" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><div id="res"></div></div><button class="b s" data-act="reuniao">Reunião</button><button class="b s" data-act="atwhats" title="Abrir o WhatsApp Web ao lado do sistema">📱 WhatsApp</button><button class="b s" data-act="imptxt" title="Colar o texto do casamento e preencher o cadastro">📋 Importar texto</button><button class="b s p" data-act="novo">+ Novo</button><button class="b s" data-act="galcfg" title="Configurações" aria-label="Configurações"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div><nav id="nav"></nav></header>
+<header id="top"><div class="bar"><span class="brand" id="brand">📸 Luiz Paulo</span><button type="button" id="vbadge" class="vbadge" data-act="atubadge" style="display:none" title="Versão do programa. Clique para ver se há atualização."></button><div class="search"><input id="busca" type="search" placeholder="Buscar casal…" autocomplete="off" aria-label="Buscar casamento"><svg class="si" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><div id="res"></div></div><button class="b s" data-act="reuniao">Reunião</button><button class="b s" data-act="atwhats" title="Abrir o WhatsApp Web ao lado do sistema">📱 WhatsApp</button><button class="b s" data-act="imptxt" title="Colar o texto do casamento e preencher o cadastro">📋 Importar texto</button><button class="b s p" data-act="novo">+ Novo</button><button class="b s" data-act="galcfg" title="Configurações" aria-label="Configurações"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div><nav id="nav"></nav></header>
 <main id="app"><div class="empty">Carregando…</div></main>
 <dialog id="dlg"></dialog>
 <script type="text/plain" id="tpl-gal"><!DOCTYPE html>
@@ -5192,6 +5195,7 @@ document.addEventListener('click',async e=>{
   else if(a==='ddescolher'){try{const p=await window.__LOCAL.escolherPasta(($('#dd-nova')||{}).value||(DD_INFO&&DD_INFO.pasta)||'');if(p){$('#dd-nova').value=p}}catch(err){toast('Não consegui abrir o seletor de pasta: '+(err.message||err)+' Digite o caminho no campo.')}}
   else if(a==='ddusar'){dadosTrocar(($('#dd-nova')||{}).value)}
   else if(a==='atuver'){atuCheca(false)}
+  else if(a==='atubadge'){atuBadgeClick()}
   else if(a==='atuinst'){atuInstala()}
   else if(a==='ddpadrao'){dadosTrocar((DD_INFO&&DD_INFO.padrao)||'')}
   else if(a==='gpuler'){gpuLer()}
@@ -6026,14 +6030,25 @@ async function atuCheca(auto){
   const L=window.__LOCAL;if(!L||!L.atualizacao)return;
   try{
     if(!auto)atuMostra('Verificando…');
-    ATU=await L.atualizacao();
+    ATU=await L.atualizacao();atuBadge();
     const b=$('#atu-btn'),n=$('#atu-notas');
     if(ATU.tem){
       if(auto){toast('Versão '+ATU.ultima+' disponível: Configurações > Pasta e atualização.');return}
       atuMostra('Versão instalada: <strong>'+esc(ATU.atual)+'</strong> · Nova versão: <strong>'+esc(ATU.ultima)+'</strong>');if(n)n.textContent=ATU.notas||'';if(b)b.style.display=''}
     else if(!auto){atuMostra('Versão instalada: <strong>'+esc(ATU.atual)+'</strong> · Você está na versão mais nova.');if(b)b.style.display='none'}
     else{const v=$('#atu-v');if(v)v.textContent=ATU.atual}
-  }catch(err){if(!auto)atuMostra('Versão instalada: <strong>'+esc((ATU&&ATU.atual)||'?')+'</strong><br><span style="color:var(--er,#c0392b)">'+esc(err.message||String(err))+'</span>')}}
+  }catch(err){if(!ATU){try{const j=await (await fetch('/api/gestao-id',{cache:'no-store'})).json();ATU={atual:j.versao,tem:false};atuBadge()}catch(_){}}
+    if(!auto)atuMostra('Versão instalada: <strong>'+esc((ATU&&ATU.atual)||'?')+'</strong><br><span style="color:var(--er,#c0392b)">'+esc(err.message||String(err))+'</span>')}}
+function atuBadge(){
+  const e=$('#vbadge');if(!e||!ATU)return;
+  e.style.display='';e.classList.toggle('nova',!!ATU.tem);
+  e.textContent=ATU.tem?'v'+ATU.atual+' · nova '+ATU.ultima+' ⬆':'v'+ATU.atual}
+async function atuBadgeClick(){
+  const L=window.__LOCAL;if(!L||!L.atualizacao)return;
+  try{ATU=await L.atualizacao();atuBadge()}catch(err){toast(err.message||String(err));return}
+  if(!ATU.tem){toast('Você está na versão mais nova (v'+ATU.atual+').');return}
+  const r=await askOpcoes('Nova versão <b>'+esc(ATU.ultima)+'</b> disponível (você está na '+esc(ATU.atual)+').'+(ATU.notas?'<br><small>'+esc(ATU.notas)+'</small>':'')+'<br>Seus dados não são tocados e o sistema reinicia sozinho.',[['sim','Atualizar agora',1],['nao','Agora não']]);
+  if(r==='sim')atuInstala()}
 async function atuInstala(){
   const L=window.__LOCAL,b=$('#atu-btn');if(!L||!ATU||!ATU.tem)return;
   if(b){b.disabled=true;b.textContent='Baixando e instalando…'}
@@ -6044,7 +6059,7 @@ async function atuInstala(){
     for(let i=0;i<40;i++){await new Promise(z=>setTimeout(z,1500));try{const x=await fetch('/api/gestao-id',{cache:'no-store'});if(x.ok){const j=await x.json();if(j.versao&&j.versao!==ATU.atual){location.reload();return}}}catch(_){}}
     location.reload()
   }catch(err){toast(err.message||String(err));if(b){b.disabled=false;b.textContent='Atualizar agora'}}}
-if(window.__LOCAL)setTimeout(()=>atuCheca(true),9000);
+if(window.__LOCAL){setTimeout(()=>atuCheca(true),2500);setInterval(()=>atuCheca(true),6*3600*1000)}
 let DD_INFO=null;
 async function dadosInfoCarrega(){try{DD_INFO=await window.__LOCAL.dadosInfo();atuCheca(false);const a=$('#dd-atual');if(!a)return;a.textContent=DD_INFO.pasta;$('#dd-res').textContent=DD_INFO.casamentos+' casamento(s) · '+DD_INFO.arquivos+' arquivo(s) de fotos e comprovantes';$('#dd-aviso').innerHTML=DD_INFO.aviso?`<div class="note">${esc(DD_INFO.aviso)}</div>`:''}catch(err){const a=$('#dd-atual');if(a)a.textContent='Não consegui ler: '+(err.message||err)}}
 function askOpcoes(msg,ops){return new Promise(res=>{const d=$('#dlg2');d.innerHTML=`<div class="db" style="padding:16px"><p style="margin:0 0 12px">${msg}</p><div class="row" style="flex-direction:column;align-items:stretch">${ops.map(([k,l,pr])=>`<button class="b${pr?' p':''}" data-ans="${k}">${l}</button>`).join('')}<button class="b" data-ans="">Cancelar</button></div></div>`;d.onclose=()=>res(null);d.querySelectorAll('button').forEach(b=>b.onclick=()=>{d.onclose=null;d.close();res(b.dataset.ans||null)});d.showModal()})}
