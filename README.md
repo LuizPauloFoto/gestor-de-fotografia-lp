@@ -6,7 +6,7 @@ Sistema de gestão (casamentos, ensaios, batizados, aniversários e 15 anos) que
 
 Baixe o `Gestao-Casamentos-LP-Setup-X.Y.Z.exe` na página [Releases](../../releases) e execute. Não pede administrador, já leva o Python junto e cria o atalho na área de trabalho. Instala em `%LOCALAPPDATA%\Programs\Gestao de Casamentos LP`.
 
-Os **dados** ficam em `%APPDATA%\Gestao de Casamentos` (fora da pasta do programa), então atualizar, reinstalar ou desinstalar não apaga nada. Para usar a pasta de um computador antigo, vá em Configurações > Pasta e atualização > "Usar esta pasta".
+Os **dados** ficam em `%APPDATA%\Gestao de Casamentos` (fora da pasta do programa), então atualizar e reinstalar não apagam nada. Ao desinstalar, o Windows pergunta se apaga os dados também; se sim, apaga tudo MENOS a pasta `backup`. Para usar a pasta de um computador antigo, vá em Configurações > Pasta e atualização > "Usar esta pasta".
 
 ## Atualizações
 

@@ -82,5 +82,24 @@ Section "Uninstall"
   RMDir /r "$INSTDIR"
   DeleteRegKey HKCU "${UNKEY}"
   DeleteRegKey HKCU "Software\GestaoCasamentosLP"
-  ; os dados (%APPDATA%\Gestao de Casamentos) NÃO são apagados
+  ; dados: apaga tudo de %APPDATA%\Gestao de Casamentos, MENOS a pasta "backup" (os .zip de backup ficam)
+  IfSilent fim
+  MessageBox MB_YESNO|MB_ICONQUESTION "Apagar também os seus dados (casamentos, clientes, fotos e configurações)?$\n$\nOs arquivos de backup serão mantidos em:$\n$APPDATA\Gestao de Casamentos\backup" IDNO fim
+  FindFirst $0 $1 "$APPDATA\Gestao de Casamentos\*.*"
+  laco:
+    StrCmp $1 "" feito
+    StrCmp $1 "." proximo
+    StrCmp $1 ".." proximo
+    StrCmp $1 "backup" proximo
+    IfFileExists "$APPDATA\Gestao de Casamentos\$1\*.*" 0 arquivo
+      RMDir /r "$APPDATA\Gestao de Casamentos\$1"
+      Goto proximo
+    arquivo:
+      Delete "$APPDATA\Gestao de Casamentos\$1"
+    proximo:
+    FindNext $0 $1
+    Goto laco
+  feito:
+  FindClose $0
+  fim:
 SectionEnd
