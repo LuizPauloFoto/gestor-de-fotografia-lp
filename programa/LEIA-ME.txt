@@ -1,0 +1,1464 @@
+COMO ATUALIZAR SEM PERDER NADA (leia primeiro)
+- Seus dados (casamentos, comprovantes, configurações, backups) ficam na MESMA pasta de onde o programa é executado
+  (as pastas casamentos, pacotes, galerias, config, locais, arquivos e backup ficam ao lado do app.py).
+  A janela preta mostra "Programa" e "Dados" com o mesmo caminho.
+- Para atualizar: copie apenas app.py, index.html e jszip.min.js (e o Iniciar.bat) por cima na pasta. As pastas de dados
+  não são tocadas. Se extrair o zip inteiro em OUTRA pasta, os dados daquela pasta começam vazios (veja o próximo item).
+- Na PRIMEIRA vez, se a pasta estiver sem casamentos, o sistema copia os dados das versões anteriores
+  (C:\Users\SEU-USUARIO\GestaoCasamentos\dados, pasta "dados" ao lado do programa ou de uma pasta vizinha).
+  A origem não é apagada. A mensagem aparece na janela preta ("Dados trazidos de ...").
+- Se o sistema abrir vazio mesmo assim: Configurações > Backup > "Recuperar das pastas dos clientes" traz de volta
+  todos os casamentos que tenham o arquivo dados-do-casamento.json na pasta do cliente (com foto e comprovantes).
+  Os backups diários antigos (dados-AAAA-MM-DD.zip) ficam em dados\backup, na pasta antiga.
+- Se você usa uma pasta de dados no Google Drive (Configurações > Sistema), nada muda: ela continua valendo.
+
+GESTAO DE CASAMENTOS - LUIZ PAULO FOTOGRAFIA (versao desktop em Python)
+======================================================================
+
+O QUE E
+  Um programa em Python que abre o mesmo sistema (Producao, Financeiro, Agenda, Pacotes,
+  contrato em Word, modo reuniao, etc.) numa janela do computador. Os dados ficam em arquivos
+  na pasta "dados", entao da para guardar tudo no Google Drive.
+
+COMO USAR (Windows)
+  1. Instale o Python 3 (uma vez so): https://www.python.org/downloads/
+     Na instalacao, marque "Add Python to PATH".
+  2. De dois cliques em  Iniciar.bat
+  3. O sistema abre numa janela. Mantenha a janelinha preta aberta enquanto estiver usando.
+     Para encerrar, feche a janelinha preta.
+  (Mac: dois cliques em iniciar.command. Linux: python3 app.py)
+
+  Nao precisa instalar mais nada. A internet so serve para carregar a fonte do texto
+  (sem internet o sistema funciona igual, so muda a letra).
+
+GOOGLE DRIVE (usar de qualquer computador)
+  - Instale o "Google Drive para computador" e coloque ESTA PASTA INTEIRA dentro do Drive.
+  - Em cada computador, abra com Iniciar.bat. Os casamentos aparecem iguais nos dois.
+  - Regra de ouro: use em UM computador por vez e espere o Drive terminar de sincronizar
+    (icone com o "visto") antes de abrir em outro. Cada casamento e um arquivo separado,
+    o que reduz o risco de conflito, mas editar o mesmo casamento nos dois ao mesmo tempo
+    pode fazer um sobrescrever o outro.
+  - Se a pasta de dados ficar em outro lugar, abra assim:
+        python app.py --pasta "G:\Meu Drive\Casamentos\dados"
+
+ONDE FICAM OS DADOS
+  dados\casamentos\   um arquivo .json por casamento (contem CPF e endereco dos clientes:
+                      guarde com cuidado; compartilhe a pasta so com quem precisa)
+  dados\pacotes\      os pacotes (Simples, Plus, Premium, Master)
+  dados\arquivos\     fotos dos casais e comprovantes de pagamento
+  dados\backup\       copia automatica (um .zip por dia, guarda os ultimos 30 dias)
+
+  Os arquivos .json sao texto e podem ser abertos no Bloco de Notas.
+
+CONFIGURACOES E LOGO
+  Clique na engrenagem (⚙) no menu de cima. Em "Meus dados" voce cadastra seu nome, nome do
+  estudio, WhatsApp, e-mail, Instagram, site e a LOGO. Esses dados aparecem no arquivo que
+  o cliente recebe. Ha dois campos de WhatsApp: o de contato (aparece no rodape) e o numero
+  que RECEBE as mensagens da selecao de fotos (se ficar vazio, usa o de contato).
+
+SELECAO DE FOTOS PELO CLIENTE
+  1. Abra a ficha do casamento e va em "Selecao de fotos" > "Gerar HTML de selecao".
+  2. Escolha as fotos (ou a pasta inteira). Defina fotos por pagina, o limite de fotos do
+     cliente (0 = sem limite) e o tamanho das fotos.
+  3. O sistema pergunta se voce quer colocar a sua logo nas fotos (marca d'agua no centro,
+     transparente). Responda Sim ou Nao.
+  4. Sera gerado UM UNICO arquivo HTML, com todas as fotos dentro, dividido em paginas.
+     Mande esse arquivo ao cliente (Drive, WhatsApp, e-mail). Abre no celular ou no computador.
+  5. O cliente faz duas marcacoes em cada foto: "Digital" (quer receber no arquivo) e
+     "Imprimir" (quer impressa). Depois clica em "Finalizar".
+     Ao finalizar, aparecem DUAS listas separadas (digitais e para imprimir), cada uma com
+     "Copiar lista" e "Baixar lista (.txt)". O texto do WhatsApp ja leva as duas listas. Ele copia o codigo e te envia
+     (ou toca em "Enviar pelo WhatsApp").
+  6. Na ficha, cole o codigo em "Codigo que o cliente enviou" e clique em "Ler codigo". O
+     sistema mostra quantas e quais fotos sao digitais e quais sao para imprimir (com os nomes
+     dos arquivos) e deixa copiar ou baixar as listas.
+     Os limites (digital e impressao) vem do pacote e voce pode mudar na hora de gerar.
+  Dica: um casamento com 400 fotos no tamanho Padrao gera um arquivo de uns 40 a 50 MB.
+  Se ficar pesado, use o tamanho "Leve".
+
+FOTO NO CARD DA PRODUCAO E NA FICHA
+  Na ficha do casamento, a foto anexada (selfie) aparece primeiro, no topo, em todas as abas.
+  A selfie do casal aparece grande no topo do card, com 90% da largura dele, acima das informacoes.
+  Para ligar ou desligar: Producao > Configuracoes > Card > "Foto do casal (selfie)".
+
+TELA DA PRODUCAO (QUADRO NA ALTURA DA TELA)
+  O quadro ocupa toda a altura da janela, ate a borda de baixo (perto da barra do Windows). Cada
+  coluna rola por dentro quando tem muitos cards, e a barra de rolagem horizontal fica na
+  parte de baixo da tela, colada na borda. A altura se ajusta sozinha se voce mudar o tamanho
+  da janela.
+
+MOVER OS CARDS (ARRASTAR E SOLTAR)
+  Na Producao, arraste o card e solte em qualquer coluna, para frente ou para tras. Ao arrastar
+  aparece embaixo uma barra "Soltar em:" com todas as colunas: basta soltar o card no nome da
+  coluna, mesmo que ela esteja fora da tela. Perto das bordas o quadro tambem rola sozinho.
+  Esc cancela. Um clique simples no card continua abrindo a ficha.
+  Regra mantida: so da para reservar a data (e passar das fases seguintes) depois de dar
+  baixa na entrada.
+
+REGRAS AUTOMATICAS DO QUADRO (cards mudam de coluna sozinhos)
+  Em Configuracoes (engrenagem do menu de cima) > "Regras automaticas do quadro". Cada regra
+  e do tipo "Quando [condicao] mover para [coluna]". Condicoes disponiveis:
+    - a entrada for paga (ex.: Comercial -> Reservado)
+    - N dias antes do casamento, a partir de uma hora (ex.: 1 dia antes -> Pre-producao)
+    - N horas depois do horario do casamento cadastrado (ex.: 6 h -> Fotografado, 24 h -> Pre-selecao)
+    - N horas depois do fim da cobertura do pacote
+  Regras iniciais: entrada paga -> Reservado; 1 dia antes -> Pre-producao; 6 horas depois do
+  horario do casamento -> Fotografado; 24 horas depois -> (escolha a coluna).
+  Para ter a coluna "Pre-selecao", crie na Producao com o botao + entre as colunas. Voce
+  tambem pode renomear qualquer coluna pelo lapis (ex.: Fotografado -> Fotografando).
+  Como funciona: cada regra vale uma vez por card e so empurra para frente; se voce arrastar
+  o card de volta, ele nao e puxado de novo. As regras rodam quando o sistema esta aberto (a
+  cada minuto e ao abrir) e so valem para o que acontecer depois de criadas ou editadas. Passar
+  da fase Reservado exige a entrada paga. "Aplicar agora" roda na hora.
+
+MENU PROFISSIONAIS E LOCAIS (IGREJAS, RECEPCOES, PRE-WEDDING, MAKING OF E CERIMONIALISTAS)
+  Menu "Profissionais e Locais", com 5 abas: Igrejas e cerimonias | Recepcoes | Locais de pre-wedding |
+  Espacos de making of | Cerimonialistas. Tudo o que voce preenche no cadastro de um casamento (local da cerimonia com
+  mapa e Instagram, recepcao, local do pre-wedding e do making of na Agenda e cerimonialista) entra aqui SOZINHO,
+  quando o casamento e salvo. Cada cartao mostra nome, endereco, botao Google Maps (usa o link
+  do mapa ou pesquisa pelo nome e endereco), Instagram, WhatsApp, quantos casamentos usam e quais.
+  - Editar: complete endereco, Instagram, link do mapa, telefone e observacoes. Se mudar o nome,
+    ele tambem muda nos casamentos que usam o cadastro. So da para excluir o que nao esta em uso.
+  - "+ Novo": cadastra manualmente. Busca por nome, endereco ou Instagram.
+
+  Em cada aba ha um PAINEL: quantos cadastrados, casamentos ja realizados (data passada),
+  casamentos agendados, o mais frequente e um ranking "Onde mais fotografei" (nas cerimonialistas:
+  "Com quem mais fotografei"). Cada cartao mostra quantos casamentos foram realizados e agendados e
+  a lista completa dos casamentos (clique para abrir). Cerimonialistas tem FOTO (Editar > Enviar foto).
+  Na Producao, o card mostra o nome da cerimonialista (com a foto, se cadastrada). Para ligar ou
+  desligar: tela Producao > botao Configuracoes > Card > "Nome da cerimonialista".
+  No cadastro do casamento, abaixo dos campos "Local da cerimonia", "Local da recepcao" e
+  "Cerimonialista" (e na aba Agenda, para o pre-wedding e o making of) aparecem botoes com os nomes ja
+  cadastrados: um toque preenche o nome, o mapa e o Instagram. Se voce digitar um nome novo
+  (por exemplo uma cerimonialista que ainda nao existe), ele e cadastrado automaticamente.
+
+WHATSAPP WEB AO LADO DO SISTEMA (QR CODE)
+  Na barra do topo, botao "📱 WhatsApp": abre uma janela do Chrome (ou Edge) so para o WhatsApp,
+  FIXADA DO LADO ESQUERDO da tela (largura padrao 40%), e o sistema ocupa o restante, sem uma cobrir a
+  outra. Em Configuracoes > "WhatsApp" voce escolhe o lado (esquerda ou direita) e a largura (25% a
+  60%). Na PRIMEIRA vez, leia o QR code com o celular (WhatsApp > Aparelhos conectados); depois o login
+  fica salvo. Todos os botoes de WhatsApp do sistema (cobranca, lembrete de selecao,
+  relatorio do Storymaker, extrato dos profissionais) abrem a conversa NESSA mesma janela, ja com a
+  mensagem pronta; nao abre janela nova a cada vez.
+  O login fica numa pasta so deste computador: .gestao-casamentos\whatsapp-perfil na pasta do usuario
+  (NAO coloque no Google Drive). Precisa de Google Chrome ou Microsoft Edge instalado.
+  Se o ajuste das janelas nao funcionar sozinho, use Windows + seta para o lado.
+  OBS.: o WhatsApp NAO permite ser exibido dentro de outra pagina (recusa pedidos vindos de um quadro),
+  por isso nao existe painel do WhatsApp dentro da janela do sistema com o navegador comum.
+
+NOVIDADES (BACKUP, FINANCEIRO, AVISOS, CONTRATO)
+  BACKUP: Configuracoes > Backup. O sistema guarda um zip por dia (ultimas 30) e renova o do dia quando
+  algo muda. Escolha uma "pasta da copia extra" (ex.: uma pasta do Google Drive) e cada backup tambem
+  vai para la. Botoes: "Fazer backup agora" e "Baixar tudo (.zip)". O Painel avisa enquanto nao houver
+  copia extra.
+  FINANCEIRO DO MES: no topo de Financeiro, escolha o mes (setas ou calendario). Mostra recebido,
+  a receber, pago a equipe, resultado (recebido - equipe), casamentos do mes, tabelas do que entrou /
+  vence / foi pago a equipe, e o resumo do ano (clique num mes para abri-lo). "Baixar planilha (.csv)"
+  abre no Excel.
+  AVISO DE PARCELAS: ao abrir o sistema (1 vez por dia) aparece a lista de parcelas em atraso e das
+  que vencem em ate 7 dias, com botoes "Cobrar" / "Lembrar" no WhatsApp. Liga/desliga em
+  Configuracoes > Meus dados.
+  CONTRATO POR MODELO: em Pacotes escolha o "Modelo de contrato" (Casamento completo, Pre-wedding /
+  ensaio, Making of); tambem da para trocar por casamento, na secao Contrato. Muda o titulo, a
+  Clausula 1 e o bloco de locais (ensaio, making of); as demais clausulas sao as mesmas. REVISE o
+  texto dos modelos de pre-wedding e making of antes de usar com clientes.
+  HISTORICO DE LOCAIS: casamentos JA REALIZADOS que forem excluidos continuam contando em
+  "realizados" e no ranking de locais e profissionais.
+  PRE-SELECAO: nova coluna entre Fotografado e Em edicao; a regra automatica de 24 h depois do
+  casamento agora aponta para ela (so vale para casamentos futuros).
+  CADASTROS INCOMPLETOS: o Painel mostra quantos casamentos estao sem nome/WhatsApp da noiva e do
+  noivo; "Completar agora" abre uma tabela para preencher tudo de uma vez.
+  WHATSAPP: em Configuracoes > WhatsApp ha a opcao "Do jeito normal (aba do navegador)" para os
+  botoes abrirem o WhatsApp como antes, sem a janela do Chrome ao lado.
+
+PAGAMENTO DA EQUIPE (FOTOGRAFOS E STORYMAKERS)
+  Na aba 2 (Contratante e pagamento) do casamento, a secao "Pagamento da equipe" lista os
+  fotografos e storymakers escolhidos no Cadastro. Preencha o VALOR COMBINADO de cada um (se o
+  profissional tem "Valor padrao por casamento" cadastrado, ele ja vem preenchido) e use "Registrar
+  pagamento" (para quem, valor, data, forma). A tabela mostra combinado, ja pago e a pagar.
+  Em Profissionais e Locais > Fotografos e > Storymakers aparece o RELATORIO DE PAGAMENTOS: total
+  combinado, ja pago e a pagar, por profissional (filtro: todos / so realizados / so agendados), e
+  em cada cartao os valores por casamento. Botoes "Copiar relatorio" e "Enviar pelo WhatsApp"
+  mandam o extrato para o profissional. As abas do menu quebram de linha para aparecerem todas.
+
+VARIOS STORYMAKERS E FOTOGRAFOS
+  No Cadastro do casamento, os campos "Storymakers" e "Fotografos" aceitam MAIS DE UM nome: toque
+  nos botoes dos cadastrados para marcar ou desmarcar (os nomes ficam separados por ponto e
+  virgula). Se digitar um nome novo, ele e cadastrado sozinho. Nova aba "Fotografos" em
+  Profissionais e Locais (foto, WhatsApp, Instagram, painel e lista de casamentos). Ao renomear
+  um profissional, o nome e atualizado dentro da lista dos casamentos. No Relatorio do
+  Storymaker, escolha para qual deles enviar (um de cada vez).
+
+STORYMAKER E RELATORIO
+  Novo campo "Storymaker" no Cadastro (depois da cerimonialista), com botoes dos ja cadastrados.
+  Nova aba "Storymakers" em Profissionais e Locais (com foto, WhatsApp, Instagram e painel).
+  Na aba 3 (Agenda) do casamento: "Relatorio para o Storymaker" > "Gerar relatorio". O texto traz:
+  casal, data, horario de inicio, termino previsto (inicio + horas de cobertura do pacote, voce
+  pode mudar), cerimonialista, Instagram da noiva e do noivo, local da cerimonia e local da recepcao, cada um com endereco e
+  link do mapa (se a recepcao for no mesmo local, o texto diz isso) e a data e o local do pre-wedding
+  (da aba Agenda), com endereco e link. Botoes: Enviar pelo WhatsApp (abre o numero do Storymaker cadastrado), Copiar e
+  Baixar (.txt, salva na pasta do cliente). O endereco vem do cadastro do local (preencha em
+  Profissionais e Locais > Editar). O texto pode ser editado antes de enviar.
+
+CONFIGURACOES POR CATEGORIA
+  A engrenagem do menu de cima abre as Configuracoes divididas em categorias (abas no topo):
+  Meus dados | Aparencia | Listas de fotos | Regras automaticas | Galeria da reuniao | Producao.
+  O sistema lembra a ultima categoria aberta. "Producao" tem um botao que abre as configuracoes
+  do quadro (card, prazos e alertas).
+
+NOVO VISUAL E TEMAS
+  O sistema usa por padrao o tema escuro atual (com brilho). O Painel tem 3 cartoes grandes
+  (Recebido, A receber, Em atraso) e 4 cartoes: Parcelas em atraso, Vencem em ate 7 dias,
+  Prazos (grafico de barras) e Proximos eventos. Clique numa linha para abrir o casal.
+  Em Configuracoes (engrenagem) > "Meus dados": logo, meta de faturamento (anel no cartao Recebido).
+  Em Configuracoes > "Aparencia":
+    - Tema: Escuro (atual, padrao), Escuro dourado, Escuro rosa, Escuro verde, Preto e branco,
+      Claro e Automatico (segue o aparelho).
+    - Imagem de fundo: escolha uma foto e controle
+        . Como preencher a tela (preencher/cortar, mostrar inteira, esticar, repetir lado a lado,
+          centralizada no tamanho original) e a posicao (centro, topo, base, esquerda, direita);
+        . Transparencia da imagem e desfoque.
+    - Transparencia dos cartoes e paineis (deixa o fundo aparecer).
+  As mudancas aparecem na hora, ao mexer nos controles.
+
+NOIVA, NOIVO E CONTRATANTE
+  Na aba 1 (Cadastro), no lugar do Instagram, agora ha dois grupos: Noiva (nome completo, WhatsApp
+  e Instagram) e Noivo (nome completo, WhatsApp e Instagram). Todos podem ser pulados.
+  Na aba 2 (Contratante e pagamento), o campo "O contratante e" (noiva, noivo ou outra pessoa)
+  copia sozinho o NOME e o WHATSAPP do noivo ou da noiva escolhido. CPF e endereco voce preenche.
+  Se mudar o nome ou o WhatsApp no cadastro, o contratante acompanha. Os botoes de WhatsApp usam o
+  numero do contratante (ou o da noiva/noivo se o contratante estiver sem numero).
+
+FICHA DO CASAMENTO EM 4 PARTES
+  (A ficha e mais larga e os campos ficam em ate 3 colunas lado a lado; em janelas menores caem para 2 ou 1.)
+  Ao abrir um casamento aparecem 4 abas (cada uma ganha um ✓ quando esta completa):
+  1 · Cadastro: informacoes do casamento (casal, data, horario, padrinhos, convidados,
+      cerimonialista, Instagram, cerimonia e recepcao, pacote, mesa da equipe, selfie).
+  2 · Contratante e pagamento: dados do contratante, todo o financeiro (entrada, parcelas,
+      pagamentos), o CONTRATO (gerar o .docx) e a PASTA DO CLIENTE.
+  3 · Agenda: pre-wedding, visita tecnica, making of da noiva e do noivo (data, hora, local).
+  4 · Selecao de fotos: gerar o HTML para o cliente, ler o codigo e ver as listas.
+
+ESCOLHER A PASTA DE DADOS (Configuracoes > "Pasta de dados")
+  Na engrenagem, ultima categoria "Pasta de dados": mostra a pasta em uso (e quantos casamentos
+  tem), com "Abrir pasta". Para trocar, digite o caminho ou clique em "Escolher pasta..." e
+  "Usar esta pasta". O sistema pergunta:
+    - se a pasta nova esta vazia: copiar os dados atuais para la (recomendado) ou comecar vazio;
+    - se ja tem dados (ex.: outro computador): usar os que ja estao la.
+  A pasta antiga nao e apagada. A troca vale na hora, a pagina recarrega, e fica salva no arquivo
+  config.json (ao lado do app.py), valendo nas proximas vezes que abrir o sistema.
+  Para usar em dois computadores: aponte os dois para a MESMA pasta no Google Drive. Se a pasta
+  escolhida nao estiver disponivel ao abrir (ex.: Drive fechado), o sistema avisa e usa a pasta
+  padrao por enquanto. "Voltar para a pasta padrao" desfaz a escolha.
+
+PASTA DO CLIENTE NESTE COMPUTADOR
+  Na aba 2, informe a pasta do cliente (ex.: C:\Clientes\Maria e Jose) ou clique em "Escolher
+  pasta...". O contrato (.docx), o HTML da galeria de fotos e as listas (.txt) sao salvos
+  direto nessa pasta, que e criada se nao existir. "Abrir pasta" abre no Explorador. Se a pasta
+  ficar vazia, os arquivos sao baixados normalmente.
+
+FORMATO DAS LISTAS DE FOTOS
+  Em Configuracoes (engrenagem) > "Formato das listas de fotos" voce define como cada foto
+  aparece e o separador. Padrao: {nome}.  com virgula e espaco, ficando assim:
+      IMG_0140., IMG_0143., IMG_0144.
+  Marcadores: {nome} (IMG_0140), {arquivo} (IMG_0140.jpg), {ext} (jpg), {n} (numero da foto).
+  Vale para as listas de fotos digitais e de fotos para imprimir: na tela final do cliente,
+  nos botoes Copiar/Baixar e na ficha. Gere o HTML de selecao de novo depois de mudar o
+  formato (o formato vai dentro do arquivo do cliente).
+
+PRE-CADASTRO PELA MENSAGEM DO CLIENTE
+  Ao criar um casamento novo (+ Novo), aparece no topo a caixa "Colar a mensagem do cliente".
+  Cole a mensagem inteira que o cliente enviou e clique em "Preencher automaticamente". O
+  sistema le e preenche: nome do casal ("Somos Maria e Jose..."), data, horario, cerimonia,
+  recepcao (se for igual a cerimonia marca "mesmo local"), pacote (com horas, fotografos e
+  entregaveis do cadastro), valor e o valor da parcela ("10x de R$ 416,00").
+  So preenche campos que ainda estao vazios. Se o valor da mensagem for diferente do pacote,
+  o sistema mantem o da mensagem e avisa. Se o pacote nao existir no cadastro, ele avisa para
+  escolher na lista. Depois e so conferir e completar o resto (padrinhos, convidados etc.).
+
+NOVAS COLUNAS NA PRODUCAO
+  No quadro da Producao, entre duas colunas aparece um botao "+". Clique nele, escreva o nome
+  e a nova coluna e criada naquele lugar. As colunas que voce cria tem os botoes de lapis
+  (renomear) e X (excluir). Ao excluir, os cards voltam para a coluna anterior. As colunas
+  originais nao podem ser excluidas. A nova coluna tambem ganha seu proprio prazo maximo
+  em Configuracoes > Prazos.
+
+CONFIGURACOES DA PRODUCAO
+  Na tela Producao, clique em "Configuracoes":
+  - Card: escolha o que aparece em cada card (foto, data, contagem de dias, local, pacote,
+    situacao financeira, proximo prazo, etiquetas de alerta) e se as colunas Entregue
+    e Cancelado ficam visiveis.
+  - Prazos: dias para a selecao das fotos (padrao 30), dias uteis para a entrega (padrao 10)
+    e prazo maximo em cada etapa (Pre-producao, Fotografado, Em edicao, Album). 0 = sem prazo.
+  - Alertas de atrasados: ligue ou desligue cada tipo (parcela em atraso, selecao atrasada,
+    entrega atrasada, card parado alem do prazo da etapa), defina com quantos dias de
+    antecedencia avisar e se o numero de atrasados aparece no menu Producao.
+
+MODO REUNIAO
+  Na parte de baixo passam as fotos da galeria. O botao "Configuracoes" (canto inferior direito)
+  abre a tela onde voce cria as galerias (Casamentos, Pre-wedding, Making of, Albuns, Banners...),
+  adiciona ou remove fotos e escolhe qual galeria exibir, o tempo de cada foto, a ordem e o efeito.
+  As fotos ficam em dados\arquivos e a lista das galerias em dados\galerias.
+  Abra o Google Meet de um lado da tela e o sistema do outro (Windows + seta para o lado).
+  No sistema, clique em "Reuniao" no menu de cima.
+
+SEGURANCA
+  O programa so aceita conexoes deste proprio computador (127.0.0.1). Ninguem na sua rede
+  ou na internet consegue abrir o sistema.
+
+SE ALGO DER ERRADO
+  - Mensagem "ja esta aberto": use a janela que ja existe, ou abra com
+        python app.py --porta 8800
+  - Tela em branco ou erro ao carregar: confira se a janelinha preta continua aberta.
+  - Perdeu algum dado: abra dados\backup, descompacte o .zip do dia e copie os arquivos
+    de volta para a pasta dados.
+
+
+VALOR TOTAL COM DESCONTO E TXT DO CLIENTE
+- O "Valor total" (aba 2) pode ser editado. Se ficar diferente do preço do pacote, aparece o campo
+  "Motivo da alteração do valor" (mostra também o desconto/acréscimo).
+- No Cadastro (aba 1), logo depois de digitar o nome do casal, aparece "Pasta do cliente".
+  Na primeira vez, toque em "Criar pasta e salvar anotações" e escolha a pasta onde ficam TODOS os clientes
+  (pasta base). Depois, cada casamento novo ganha sozinho a sua pasta (pasta base\Nome do casal).
+- Nessa pasta fica o arquivo "Informacoes do casamento.txt" (abre no Bloco de Notas) com tudo que foi cadastrado:
+  casal, data, equipe, noivos, locais, pacote, valor e motivo do desconto, contratante, pagamentos, agenda etc.
+  Ele é atualizado sozinho a cada alteração salva. Não edite esse arquivo: ele é reescrito pelo sistema.
+- "Mudar pasta base" troca a pasta base para os próximos clientes.
+
+INFORMAÇÕES PARA O CLIENTE
+- Aba 3 · Agenda > "Informações para o cliente" > "Gerar informações para o cliente".
+- Monta a mensagem com TODAS as informações do casamento (casal, equipe, noivos, locais com endereço e mapa,
+  pacote, valores e desconto, parcelas, pagamentos, agenda). Não inclui o que você paga à equipe.
+- Escolha o contato (contratante, noiva ou noivo), edite o texto se quiser e toque em "Enviar pelo WhatsApp",
+  "Copiar" ou "Baixar (.txt)". O sistema marca a data do último envio.
+
+TUDO DO CLIENTE NA PASTA DO CLIENTE
+- Dentro da pasta de cada casal o sistema guarda sozinho:
+  * Informacoes do casamento.txt  (para ler no Bloco de Notas)
+  * dados-do-casamento.json       (cópia completa do cadastro; é daqui que o sistema recarrega os dados. Não apague)
+  * foto-do-casal.jpg             (a foto do card)
+  * Comprovantes\                 (um arquivo por comprovante de pagamento)
+  * contrato (.docx) e HTML da galeria, como antes.
+- Ao ABRIR o card, o sistema lê a pasta e completa o que estiver faltando: campos vazios do cadastro, a foto e os
+  comprovantes (nunca apaga nem troca o que você já preencheu). Serve para recuperar um cliente se o banco do
+  programa for perdido ou trocado de computador.
+- O botão "Carregar dados da pasta" (aba 1 > Pasta do cliente) faz isso na hora.
+- Editar o .txt à mão NÃO altera o cadastro: ele é reescrito pelo sistema. Edite pelo formulário.
+
+COMPROVANTES: NOME DO ARQUIVO = VALOR
+- Na subpasta "Comprovantes" do cliente, o nome do arquivo é o valor pago. Exemplos: 1200,00.jpg  |  R$ 1.200,00.pdf  |  350.png
+  (o sistema também salva assim os comprovantes que você anexa: "1200,00 - Entrada [código].jpg").
+- Ao abrir o card, todo pagamento que ainda não tem comprovante recebe o arquivo da pasta cujo valor seja igual.
+  Se houver vários pagamentos do mesmo valor (parcelas iguais), os arquivos são usados na ordem: 350.png, 350 (2).png, 350 (3).png...
+- Aparece o link "Comprovante" ao lado do pagamento (aba 2). Arquivo cujo valor não bate com nenhum pagamento fica só na pasta.
+
+AVISOS DE INFORMAÇÃO PENDENTE
+- Ao abrir o card, uma faixa amarela "Informações pendentes" lista o que ainda não foi preenchido
+  (cadastro, noivos, contratante, valor/entrada/parcelas, comprovantes, valor da equipe, contrato, pasta do cliente
+  e, a 45 dias do casamento, datas do pré-wedding/visita e locais do making of). Toque no nome para ir à aba.
+- Cada aba mostra a quantidade de pendências (⚠ 3). O card da Produção também mostra ⚠ com o número.
+- O Painel mostra "X casamentos com informações pendentes" e o botão "Ver pendências" (lista de todos).
+- Ao FECHAR o card, aparece um aviso com o que ficou pendente.
+- Campo que você pulou no cadastro ("Pular") não conta como pendente. O ✕ ao lado de cada item dispensa
+  aquela pendência só naquele casamento.
+
+ITENS DO PACOTE POR CASAL
+- No Cadastro, abaixo do pacote escolhido, cada item tem um ✕ no canto para remover. Há também o campo
+  "Adicionar item" (Enter ou botão) para incluir o que o cliente pediu no lugar.
+- A mudança vale só para aquele casamento; o pacote em Pacotes não é alterado.
+- A lista alterada vai para o contrato e para o .txt/relatórios. Se você já tinha editado o texto de serviços do
+  contrato (aba 2 > Contrato), o sistema avisa para ajustar lá também.
+
+STORIES E COLAGENS (menu "Stories")
+- Toque em "Escolher fotos" e selecione várias de uma vez (ficam em ordem de nome, se a opção estiver marcada).
+  A ferramenta cria sozinha as páginas, de 2 a 6 fotos cada, com disposições diferentes (aleatórias).
+- Esquerda: páginas (✕ exclui). Embaixo: todas as fotos (número = página onde está; borda colorida = ainda não usada).
+- Para editar, toque numa foto da página:
+  * arraste para reposicionar; role o mouse ou use o Zoom para aproximar; duplo toque zera o zoom;
+  * "⇄ Trocar com outra da página" e depois toque na outra foto; ou toque numa miniatura de baixo (ou arraste-a até a foto);
+  * Luz, Contraste, Cor, Temperatura, Esmaecido, Vinheta, Preto e branco, Girar, filtros prontos;
+  * "Aplicar os ajustes em todas as fotos" liga a edição em lote.
+- Layout: 🎲 Nova disposição (só esta página), Refazer todas, fotos por página, espaço, margem, cantos e cor de fundo
+  (e a sua logo no canto, se estiver cadastrada em Meus dados).
+- Tamanhos: Story/Reels/TikTok/Status 1080x1920, Feed 4:5, Feed 1:1, Feed paisagem, Pinterest, Facebook, X/Twitter,
+  YouTube, LinkedIn e Personalizado. Marque "Exportar também nos tamanhos" para gerar vários de uma vez.
+- Exportar: "Baixar esta página" ou "Baixar todas (.zip)" em JPG ou PNG. No programa do computador também dá para
+  salvar direto na pasta do cliente (subpasta Stories).
+- Ctrl+Z desfaz. As fotos ficam só na memória: ao fechar o programa a montagem se perde (exporte antes).
+
+STORIES: QUANTIDADE DE PÁGINAS E CONTORNOS
+- "Quantidade de páginas" (antes de carregar, ou em Layout): 0 = usa todas as fotos. Com um número, a ferramenta
+  sorteia QUAIS fotos entram, sempre mantendo a sequência original, e deixa as outras de fora.
+  "Refazer tudo (sorteia de novo)" repete o sorteio.
+- Na bandeja de baixo: contorno VERDE = foto usada em alguma página; contorno VERMELHO = foto fora (não sorteada,
+  ou que saiu por uma troca). O contador no lado esquerdo mostra quantas estão usadas e quantas ficaram de fora.
+- Fotos carregadas depois, com um número de páginas definido, ficam na bandeja em vermelho para você usar.
+
+GALERIA DO CASAMENTO (para o casal rever as fotos)
+- No card do cliente, aba "4 · Seleção e galeria" > "Gerar galeria". Escolha as fotos (ou uma pasta inteira).
+- Duas formas de salvar:
+  * Pasta "Galeria" dentro da pasta do cliente: as fotos ficam em arquivos separados (uma versão grande e uma
+    miniatura) e o index.html abre a galeria. Ideal para muitas fotos. Para enviar, compacte a pasta Galeria
+    ou suba no Drive. Botão "Abrir pasta da galeria".
+  * Um único arquivo HTML (com as fotos dentro): fácil de mandar por WhatsApp/e-mail, mas fica pesado
+    (o sistema mostra o tamanho estimado). Sem pasta do cliente, ele é baixado.
+- A galeria tem grade, tela cheia, setas/teclado, deslizar no celular, apresentação automática e botão de baixar
+  cada foto (opcional), com sua logo, nome e botões de WhatsApp/Instagram.
+- Qualidade: Leve 1400 px, Padrão 1800 px, Alta 2400 px. Aparência escura ou clara.
+
+
+=== STORIES POR CASAMENTO ===
+- Menu "Stories": mostra a lista dos casamentos que já têm stories (com miniatura),
+  e abaixo "Para fazer" (casamentos entregues ainda sem stories; marque a caixa
+  para ver também os que ainda estão em produção).
+- Em cada casamento pronto: [Abrir card] vai para a aba 4 do cliente,
+  [Abrir pasta dos Stories] abre a pasta <pasta do cliente>\Stories no Windows,
+  [Refazer] reabre o gerador.
+- Criar stories: escolha o casal (ou clique em "Criar stories" na aba 4 do card).
+  Use "Usar fotos da galeria do casal" para puxar as fotos da pasta Galeria,
+  ou carregue as fotos normalmente. "Salvar todas nos Stories do casal" grava os
+  arquivos na subpasta Stories e registra no card.
+- "Montar stories sem casamento" continua disponível para uso livre.
+
+
+=== STORIES: FOTOS AGRUPADAS POR STORY ===
+- A faixa de miniaturas (embaixo) agora é dividida em blocos "Story 1", "Story 2"...
+  Cada bloco mostra as fotos usadas (contorno verde) e, depois do traço, as
+  RESERVAS (contorno vermelho): fotos não usadas que ficam na sequência daquele
+  story, entre ele e o próximo. Assim dá para trocar uma foto por uma reserva
+  do mesmo bloco sem perder a ordem. Fotos antes do primeiro story ficam em
+  "Antes do story 1".
+
+
+=== STORIES: CLICAR NO STORY LATERAL ===
+- Ao clicar num story na coluna da esquerda, a barra de miniaturas rola até o
+  bloco daquele story e o destaca (borda azul); os demais ficam esmaecidos.
+
+
+=== STORIES: BOTÃO DIREITO NO QUADRO ===
+Clique com o botão direito sobre um quadro (foto) do story:
+- Adicionar quadro aqui: divide o quadro em dois; o novo recebe a próxima foto de reserva (máx. 8 por story).
+- Remover este quadro: o espaço é unido a um quadro vizinho; a foto volta para as reservas.
+- Trocar por próxima / anterior reserva: troca a foto do quadro sem mexer no layout.
+- Trocar de lugar com outro quadro: depois clique no outro quadro.
+- Resetar zoom/posição e Nova disposição da página.
+Esc ou clique fora fecha o menu. Ctrl+Z / Desfazer reverte qualquer uma das ações.
+
+
+=== STORIES: PROJETO EDITÁVEL ===
+- Ao clicar em "Salvar todas nos Stories do casal", o projeto também é salvo em
+  <pasta do cliente>\Projeto Stories (projeto-stories.json + as fotos usadas).
+  Também dá para salvar a qualquer momento em "Salvar projeto editável" (seção Casamento).
+- Para continuar depois: menu Stories > "Abrir projeto editável" no casamento
+  (ou "Continuar projeto" em Para fazer), ou na aba 4 do card.
+  Voltam as mesmas páginas, quadros, zoom/posição, ajustes de luz/cor, reservas e configurações.
+- Não apague a pasta "Projeto Stories" se quiser editar depois.
+
+
+=== STORIES: SALVAR PROJETO E EXPORTAR PÁGINAS MARCADAS ===
+- Botão "💾 Salvar projeto" no topo do editor (casal com pasta): grava as alterações em <pasta>\Projeto Stories.
+  Ao fechar o editor com alterações não salvas, o sistema pergunta se quer salvar (Confirmar = salva; Cancelar = fecha sem salvar).
+- Para alterar um projeto salvo: menu Stories > casamento > "Abrir projeto editável", edite e salve de novo.
+- Exportar: "Baixar esta página", "Baixar todas (.zip)" ou marque páginas com ☐ (coluna da esquerda)
+  e use "Baixar marcadas" / "Salvar marcadas" (vai para a subpasta Stories). "Marcar todas" e "Limpar" ajudam.
+  Os arquivos mantêm o número da página (ex.: story-03-...), então dá para exportar só as que mudaram.
+
+
+=== STORIES: NOVO STORY (＋), MODELOS DE COLAGEM E SELEÇÃO NA BARRA ===
+- Clicar numa foto usada (contorno verde) na barra de baixo, ou no título "Story N" do bloco, abre aquele
+  story e seleciona o mesmo story na coluna da esquerda (e a foto, no caso de clique na foto).
+  Clicar numa reserva (contorno vermelho) continua trocando a foto do quadro selecionado.
+- Entre os stories da coluna da esquerda há botões ＋: criam um story novo naquela posição, com até 3 fotos
+  de reserva (as mais próximas na sequência).
+- Lateral direita > "Modelos de colagem": ＋ / − muda a quantidade de fotos do story selecionado
+  (pega das reservas ou devolve para elas; de 1 a 8) e os modelos prontos para essa quantidade podem ser aplicados com um toque.
+- Tudo pode ser desfeito com Desfazer / Ctrl+Z.
+
+
+=== STORIES: MODO MANUAL E REGRA SEQUENCIAL ===
+Ao abrir o gerador (com a tela vazia) escolha:
+- AUTOMÁTICO: a ferramenta monta tudo. Com "Sequencial" marcado (padrão), cada foto só pode ficar no momento dela:
+  uma foto da recepção não entra num story do making of. Só são aceitas fotos vizinhas na sequência
+  (entre o último story anterior e o próximo). Reservas fora da zona ficam esmaecidas na barra de baixo e,
+  ao tentar usar, o sistema avisa. Vale para: clicar/arrastar foto, trocar por reserva, adicionar quadro,
+  ＋ novo story, mudar a quantidade de fotos.
+- MANUAL: selecione todas as fotos que vai usar, escolha o modelo do story e toque nas fotos da bandeja
+  (Disponíveis) para preencher cada quadro, na ordem que quiser; o próximo quadro vazio é selecionado sozinho.
+  O ＋ entre os stories e "+ Página" criam novos stories vazios. Quadros vazios aparecem em cinza
+  (o sistema avisa antes de exportar).
+O modo e a regra sequencial ficam salvos no projeto editável.
+
+
+=== STORIES: ADICIONAR FOTO AO STORY SELECIONADO ===
+- Lateral direita > Modelos de colagem > "＋ Adicionar foto a este story", ou botão direito no quadro >
+  "Adicionar foto ao story (refaz o layout)": pega a próxima foto vermelha (reserva) e refaz o layout com uma foto a mais (até 8).
+- Também dá para tocar numa foto vermelha da bandeja, com nenhum quadro selecionado, para adicioná-la ao story.
+- No modo sequencial só entram reservas do trecho daquele story. No manual, o botão adiciona um quadro vazio.
+- Desfazer / Ctrl+Z reverte.
+
+
+=== COMPROVANTE COM LEITURA AUTOMÁTICA (VALOR, DATA E HORA) ===
+- Aba 2 (Contratante e pagamento) > Registrar pagamento > Comprovante (PDF ou foto).
+  Ao escolher o arquivo, o sistema lê valor, data e hora, escolhe sozinho a entrada ou a parcela certa
+  (a que tem esse valor em aberto; senão a próxima em aberto), registra a baixa e recalcula Pago/Falta.
+  O aviso na tela mostra o que foi lido; confira e, se precisar, exclua e registre manualmente.
+- PDF com texto (Pix de banco) é lido direto; foto/PDF escaneado usa leitura de imagem (OCR em português).
+- Comprovante já registrado (mesmo valor, data e hora) não é lançado duas vezes.
+- Se não achar o valor, nada é lançado: preencha os campos e clique em "Dar baixa".
+- A primeira leitura precisa de internet (baixa o leitor de imagens/PDF uma vez).
+- O horário aparece na lista de pagamentos ("lido do comprovante").
+
+
+=== STORIES: MARCAR FOTO VERMELHA E ADICIONAR ===
+- Toque numa foto vermelha da bandeja: ela fica MARCADA (contorno amarelo e aparece na lateral direita).
+  Depois clique em "＋ Adicionar a foto marcada a este story": o layout é refeito com ela.
+  (Sem foto marcada, o botão adiciona a próxima vermelha do trecho.)
+- Com um quadro selecionado, a foto marcada também pode "Trocar pela do quadro selecionado".
+- No modo sequencial, se a foto marcada é de outro momento, aparece um aviso vermelho na lateral dizendo o motivo
+  (as fotos fora do trecho do story ficam esmaecidas na bandeja).
+
+
+=== STORIES: ZOOM DAS DUAS BARRAS ===
+- Coluna da esquerda (stories): botões − / ＋ no topo ("zoom") aumentam ou diminuem a largura da coluna e das miniaturas.
+- Barra de baixo (fotos): botões ＋ / − na ponta esquerda aumentam ou diminuem o tamanho das fotos.
+- O tamanho escolhido fica lembrado neste computador.
+
+
+=== JANELA SEMPRE MAXIMIZADA ===
+- Ao abrir o programa (Iniciar.bat), a janela do sistema abre maximizada. Isso vale também se o Chrome tiver
+  "lembrado" um tamanho menor da última vez.
+- O botão que coloca WhatsApp e sistema lado a lado continua reduzindo a janela de propósito; ao abrir de novo, volta maximizada.
+
+
+=== IMPORTAR TEXTO DO CASAMENTO ===
+- Botão "📋 Importar texto" (topo, ao lado de + Novo) cria um casamento novo; "📋 Colar texto" dentro do card
+  preenche o casamento aberto. Cole o texto no seu modelo e clique em "Ler texto".
+- O sistema mostra tudo o que entendeu, com caixas para marcar/desmarcar, e o valor atual do cadastro quando for diferente.
+  Depois "Criar casamento com estes dados" / "Importar para este casamento".
+- Reconhece: CASAMENTO, DATA, HORÁRIO (usa o 1º horário), QUANTIDADE DE PADRINHOS (usa o número de pessoas),
+  QTDE DE CONVIDADOS, CERIMONIALISTA (ignora "FALTA INFORMAR"), INSTAGRAM + telefone dos noivos (links sem o ?igsh),
+  CERIMONIA / RECEPÇÃO (local, endereço, mapa e Instagram; o endereço vai para o cadastro de locais),
+  PACOTE (casa com a lista de Pacotes; lê nº de fotógrafos, horas de evento e meses do Google Drive),
+  valor total, ENTRADA (valor e data), "N X valor" (parcelas) e "PRIMEIRA PARCELA EM <mês>" (gera as parcelas com vencimento
+  no mesmo dia da entrada), MESA RESERVADA.
+- Considera a 1ª pessoa do casal como noiva e a 2ª como noivo (aparece um aviso).
+- Não preenchido, mas listado em "Anotações do texto": horário de término, observações entre parênteses do pacote, pré-wedding.
+- "Itens do pacote → Serviços do contrato" vem DESMARCADO (copiaria as observações internas para o contrato).
+- Avisa se entrada + parcelas não bater com o total. O texto original fica guardado no cadastro.
+
+
+=== PAGAMENTO QUE PULA MÊS, PAGA DOBRADO OU PAGA SÓ O DO MÊS ===
+- Valor maior que a parcela escolhida: o sistema divide automaticamente. Ex.: parcela 2 em atraso e cliente paga 2 parcelas:
+  a parcela escolhida é quitada e o que sobra vai para as próximas em aberto (em ordem). Vira vários lançamentos marcados
+  "dividido de R$ X", com o mesmo comprovante, data e hora.
+- Cliente paga só a do mês e deixa a anterior para depois: escolha a parcela certa em "Referente a" (ou troque na lista
+  de pagamentos, no seletor ao lado de "Avisar"). A parcela pulada continua em aberto/atraso e pode ser paga mais na frente.
+- Leitura do comprovante: se o valor não bate com uma parcela, começa pela primeira em aberto e divide o resto nas seguintes.
+  O aviso diz quando alguma parcela anterior continua em aberto, para você conferir/trocar.
+- Excluir um pagamento dividido pergunta se quer excluir todas as partes.
+
+
+=== PARCELAS REFEITAS A PARTIR DO ÚLTIMO COMPROVANTE ===
+- A cada pagamento registrado (manual ou por comprovante), o sistema refaz as parcelas EM ABERTO:
+  pega o que falta (total − pago), conta a partir da data do pagamento mais recente e divide em parcelas mensais,
+  com vencimento no mesmo dia desse pagamento (ou no "Dia do vencimento", se estiver preenchido), até o mês do casamento.
+  Se houver "Valor da parcela desejado", usa esse valor e a última leva o restante.
+- Parcelas já pagas ficam como estão; parcela paga em parte vira "paga" no valor recebido e o resto entra nas novas.
+  As parcelas são renumeradas em sequência.
+- Aviso na tela: "Parcelas refeitas a partir de dd/mm: saldo R$ X em N parcela(s), de ... a ...".
+- No Financeiro: caixa "Refazer parcelas a cada pagamento" (liga/desliga por casamento), botão "Refazer agora" e
+  "↶ Voltar parcelas anteriores" (desfaz o último refazer).
+- Atenção: datas de vencimento ajustadas à mão nas parcelas em aberto são substituídas no próximo pagamento
+  (desligue a caixa se quiser manter as suas datas).
+
+ORDEM DOS COMPROVANTES (CRONOLÓGICA)
+- O comprovante mais antigo é sempre a ENTRADA, o segundo é a PARCELA 1, o terceiro a PARCELA 2, e assim por diante.
+- Se lançar um comprovante com data anterior a outro já lançado, tudo é reordenado pela data/hora automaticamente.
+- Comprovante de valor maior que uma parcela transborda para a(s) próxima(s) parcela(s).
+- Ao excluir um comprovante, os demais são reorganizados e as parcelas refeitas.
+- Se escolher manualmente a parcela no seletor, aquele pagamento fica fixo (não é reordenado).
+
+BAIXA AUTOMÁTICA E PARCELAS EQUALIZADAS
+- Quantidade de parcelas = meses do mês de criação do card (data da entrada) até o mês do casamento.
+- A cada comprovante lançado, a baixa é automática e o saldo é dividido igualmente entre as parcelas restantes (o valor fixo de parcela não é mais usado ao refazer).
+- Vencimentos seguem o mesmo dia de cada mês, em sequência.
+
+LISTA DE COMPROVANTES POR DATA
+- Os comprovantes aparecem sempre em ordem de data (do mais antigo ao mais recente).
+
+MESES NÃO PAGOS SÃO EXCLUÍDOS
+- Ao refazer as parcelas, os meses em aberto anteriores ao último comprovante são excluídos.
+- O saldo restante é dividido igualmente entre os meses que faltam (do mês seguinte ao último comprovante até o mês do casamento), aumentando o valor das parcelas.
+- Acontece automaticamente a cada comprovante; para cards antigos, use o botão de refazer parcelas agora. Dá para voltar ao estado anterior.
+
+COLUNA "PRÉ SELEÇÃO E EDIÇÃO" E CURADORIA DAS FOTOS
+- A coluna "Pré-seleção" agora se chama "Pré seleção e edição". Nova regra automática (Configurações > Regras automáticas):
+  o card vai para essa coluna às 21h da data do pré-wedding (cadastrada na Agenda do card). O horário pode ser mudado na regra.
+  Vale só para pré-weddings que acontecerem depois da regra criada (cards antigos você move na mão).
+- No card, aba 5 (Entrega), bloco "Curadoria de fotos" (uso interno; a "Seleção de fotos" que o cliente faz continua separada e não mudou): botão "Começar curadoria". Precisa da pasta do cliente preenchida.
+- Lê JPG, PNG e RAW (CR2, CR3, NEF, ARW, RAF, ORF, RW2, DNG e outros; usa a prévia que fica dentro do RAW). RAW+JPG com o mesmo nome contam como uma foto só.
+- Cores: VERDE = boa · VERMELHA = ruim (desfocada/borrada, muito escura/estourada, olhos fechados) · AMARELA = parecida com a vizinha
+  (fica verde só a mais nítida do grupo) · ROXA = a ferramenta não conseguiu classificar (nitidez/exposição duvidosa ou arquivo que não abriu).
+- Mudar a cor na mão: teclas 1 = verde, 2 = vermelho, 3 = amarelo, 4 = roxo (vale para todas as fotos selecionadas).
+  Setas navegam, Shift/Ctrl+clique seleciona várias, Ctrl+A seleciona todas, Enter/Espaço ou duplo clique abre a foto grande (as teclas 1 a 4 funcionam lá também).
+- "Rigor do borrão" (barra no topo) deixa a análise mais ou menos exigente sem reler as fotos.
+- "Detectar olhos fechados" precisa de internet na primeira vez (baixa o detector). Sem internet, o resto funciona normalmente.
+- O estado fica salvo em <pasta do cliente>\Curadoria\curadoria.json: dá para fechar e continuar depois.
+- "Mover selecionadas p/ edição" cria a pasta SELECIONADAS PARA EDIÇÃO dentro da pasta onde as fotos estão e move as fotos verdes
+  (marque "mover amarelas"/"mover roxas" para levar também). Junto vão:
+    - um arquivo .xmp por foto (rótulo de cor para o Lightroom ler ao importar);
+    - curadoria.csv (lista das fotos) e LEIA-ME_LIGHTROOM.txt.
+
+CURADORIA: ESCOLHER A PASTA DAS FOTOS
+- No topo da curadoria, o botão "Escolher pasta" define onde estão as fotos (qualquer pasta do computador). Fica lembrada para o casal.
+- Só as fotos que estão diretamente nessa pasta são lidas: subpastas não são abertas.
+- A pasta SELECIONADAS PARA EDIÇÃO é criada dentro da pasta onde as fotos estão (a pasta escolhida em "Escolher pasta").
+
+CURADORIA: MINIATURAS COM MUITAS FOTOS
+- Corrigido: com centenas de fotos na pasta, as miniaturas apareciam espremidas em faixas. Agora cada foto tem tamanho fixo e aparece inteira (o zoom − / ＋ continua funcionando).
+
+CURADORIA MAIS RÁPIDA E MAIS ESPERTA
+- Análise em paralelo: usa vários núcleos do processador ao mesmo tempo. A medição de nitidez/ruído/exposição roda na GPU (WebGL2)
+  quando o computador tem; se não tiver ou der erro, usa a CPU sozinho. Há a opção "Usar GPU" na barra (ligada por padrão).
+  Ao terminar, a barra mostra o tempo e se foi GPU ou CPU.
+- As fotos são lidas já reduzidas pelo navegador e o RAW agora é aberto sem carregar o arquivo inteiro na memória.
+- Miniaturas ficam guardadas em <pasta do cliente>\Curadoria: ao reabrir a curadoria elas aparecem na hora.
+- Nota de qualidade inspirada no Image Quality Sorter do digiKam (reescrita, sem copiar código): nitidez corrigida pelo ruído,
+  e exposição pela proporção de áreas escuras/estouradas.
+- Fotos parecidas: comparação por hash perceptual (pHash) + horário da foto (EXIF). Só agrupa fotos tiradas até 30 s uma da outra.
+  A lista agora é ordenada pelo horário em que a foto foi tirada (RAW e JPG), não pelo nome do arquivo.
+- Em cada grupo de parecidas, fica verde a melhor: nitidez + olhos abertos + sorriso (precisa de "Olhos fechados e sorriso" ligado).
+- Comparar (botão ou tecla C): mostra de 2 a 4 fotos lado a lado. Com uma foto amarela selecionada, compara o grupo dela.
+  Clique numa foto (ou Tab/setas) para escolher; clique de novo ou Z amplia as duas no mesmo ponto; teclas 1 a 4 marcam a foto escolhida.
+- "avançar após marcar": depois de apertar 1 a 4, vai sozinho para a próxima foto.
+- Fotos analisadas na versão anterior precisam ser analisadas de novo (o método de medição mudou).
+
+OPENCV (ANÁLISE MAIS RÁPIDA E PRECISA)
+- Ao abrir o programa, se o OpenCV não estiver instalado, ele é instalado sozinho em segundo plano (só na primeira vez, precisa de internet;
+  são os pacotes gratuitos opencv-python-headless e numpy). Você pode continuar usando o sistema enquanto isso.
+  Na curadoria, a barra mostra o estado: "Instalando…", "OpenCV ativo · GPU (OpenCL) / CPU" ou "não instalado" com o botão Instalar.
+- Com o OpenCV ativo, a análise da curadoria passa a ser feita pelo programa em Python: lê o JPG/RAW já reduzido (decodificação mais rápida),
+  mede nitidez/ruído/exposição, calcula a assinatura da foto (pHash) e gera as miniaturas, várias fotos ao mesmo tempo.
+  Usa a GPU (OpenCL) quando o computador tem e ela dá o mesmo resultado da CPU; senão, usa a CPU.
+- Sem OpenCV (ou com "Usar OpenCV" desligado), tudo continua funcionando pelo navegador, como antes.
+- Se a instalação automática falhar (sem internet, por exemplo), abra o Prompt de Comando e rode:
+    pip install opencv-python-headless numpy
+  e abra o programa de novo. Para impedir a instalação automática, crie em config.json: "auto_instalar_opencv": false.
+- Olhos fechados e sorriso continuam usando o detector do navegador (MediaPipe).
+
+ATUALIZAÇÃO: a pasta SELECIONADAS PARA EDIÇÃO agora é sempre criada exatamente dentro da pasta onde as fotos estão, não mais na pasta do cliente.
+
+PASTAS DENTRO DE CADA SELEÇÃO DE FOTOS (SEM COPIAR FOTOS)
+- Regra: tudo que é gerado a partir de um conjunto de fotos fica DENTRO da pasta onde essas fotos estão, junto delas.
+  Nenhuma foto é copiada: os projetos usam as fotos originais.
+- Curadoria: a pasta SELECIONADAS PARA EDIÇÃO e a pasta Curadoria (só um arquivo curadoria.json com as cores/notas) ficam dentro da pasta das fotos.
+  As miniaturas não ficam mais nas pastas do cliente: ficam na pasta "miniaturas" ao lado do programa (não aparecem no Lightroom).
+  Se existir uma pasta Curadoria antiga dentro da pasta do cliente (versão anterior), pode apagar.
+- Stories: novo botão "📁 Fotos da pasta" na tela de Stories. Escolha a pasta e as fotos originais dela são usadas.
+  Os arquivos exportados vão para <pasta das fotos>\Stories e o projeto editável para <pasta das fotos>\Projeto Stories
+  (só um arquivo .json que aponta para as fotos originais; reabrir o projeto lê as fotos originais da pasta).
+  Se mover ou apagar as fotos originais, o projeto avisa que não achou.
+- Se as fotos dos Stories forem escolhidas pelo botão "+ Fotos" (sem pasta), o sistema não sabe onde elas estão: aí usa a pasta do cliente
+  e o projeto guarda uma cópia das fotos (como antes). Use "Fotos da pasta" para evitar duplicadas.
+
+
+LEITURA DE COMPROVANTE (CORREÇÃO)
+O leitor agora entende valores sem centavos ("R$ 300") e datas no formato
+"29/outubro/2026 às 4:51:07" (Mercado Pago e similares).
+
+O valor do comprovante é sempre o número que vem depois de "R$" (o primeiro encontrado).
+
+COMPROVANTE QUE NÃO FOI LIDO (BAIXA MANUAL)
+Se o sistema não conseguir ler o comprovante, a imagem continua anexada ao formulário
+"Registrar pagamento" (aviso amarelo). Preencha valor, data e hora e clique em "Dar baixa":
+o comprovante é salvo junto com o pagamento. O botão "remover" descarta o anexo.
+
+RELATÓRIO PARA OS FOTÓGRAFOS
+Na aba de agenda do casamento, ao lado do relatório do Storymaker, há o "Relatório para os
+fotógrafos": é o mesmo texto do Storymaker, sem os Instagrams dos noivos (mantém casal, data,
+horários, cerimonialista, locais e as informações do pré-wedding).
+
+Os relatórios do Storymaker e dos fotógrafos agora trazem também o horário do making of
+(da noiva e do noivo, com local) e o horário da cerimônia.
+
+MENSAGENS (CONFIGURAÇÕES > MENSAGENS)
+Escolha, marcando as caixinhas, quais informações vão na mensagem para o Cliente, para os
+Fotógrafos e para o Storymaker. A prévia ao lado mostra como o texto fica (com um casamento de
+exemplo ou com um dos seus casamentos). "Voltar ao padrão" restaura cada mensagem.
+Na mensagem do cliente, a frase final agora é: "Por gentileza, verifique se há necessidade de
+alteração." O fotógrafo aparece como "Fotógrafo Principal: Luiz Paulo" e, embaixo,
+"Fotógrafo Auxiliar: (os selecionados no casamento)".
+Nos relatórios dos fotógrafos e do Storymaker essa linha de equipe existe, mas vem desmarcada.
+
+SELEÇÃO DE FOTOS DO CLIENTE: ARQUIVOS DE ATÉ 9 MB (iPHONE)
+O iPhone não abre HTML com mais de uns 10 MB. Ao gerar a seleção há agora a opção
+"Tamanho máximo de cada arquivo" (padrão 9 MB). Se as fotos passarem disso, o sistema divide
+em vários arquivos: "Selecao de fotos - Casal - Parte 1 de 4.html", etc. Cada arquivo mostra a
+numeração real das fotos (ex.: da 151 à 300) e gera o seu próprio código.
+O cliente abre cada arquivo, escolhe e envia um código por arquivo. Na ficha, cole os códigos
+(todos juntos ou um de cada vez): o sistema soma tudo e avisa quantos arquivos faltam e se
+passou do limite de fotos. Os limites valem para o total, somando todos os arquivos.
+Se tudo couber em 9 MB, continua sendo um arquivo só. Para ficar com menos arquivos, use o
+tamanho "Leve" das fotos.
+
+SELEÇÃO DE FOTOS: UM ARQUIVO SÓ, TAMANHO AUTOMÁTICO
+O padrão agora é "Automático": o sistema testa o tamanho das fotos e escolhe a maior
+qualidade em que TODAS as fotos cabem em um único arquivo de até 9 MB (iPhone). Com mais de
+1000 fotos as miniaturas ficam pequenas (uns 250 a 400 px), suficientes para escolher no
+celular. O tamanho usado aparece ao terminar. O arquivo não é mais dividido em partes.
+Se quiser mais qualidade, mude "Tamanho máximo do arquivo" para 20 MB ou "Sem limite".
+
+SEGUNDO PLANO E SOM AO CONCLUIR
+Tarefas demoradas agora podem ficar em segundo plano: gerar a seleção de fotos, gerar a galeria,
+a análise da curadoria e a instalação do OpenCV. Na janela, clique em "Minimizar" e continue
+usando o sistema. Um aviso no canto inferior esquerdo mostra o andamento (com botão "Ver"/"Abrir").
+Ao terminar toca um som (agudo = deu certo; grave = não deu certo). Os Stories também tocam o
+som quando a exportação demora. Para desligar: Configurações > Meus dados > "Som ao concluir
+tarefas demoradas". O som só toca depois que você clicou em algo na página (regra do navegador).
+
+Curadoria: a análise agora mostra uma barra de progresso logo abaixo dos botões (e a porcentagem
+no texto de status). O aviso de segundo plano só aparece se você fechar a janela da curadoria.
+
+Curadoria: o "Comparar (C)" agora compara quantas fotos estiverem selecionadas (antes eram no máximo 4).
+Muitas fotos ficam em grade com rolagem; as setas/Tab trocam a foto em foco e a tela acompanha.
+Com muitas fotos, elas são abertas em resolução menor para a comparação ficar rápida.
+
+PLACA DE VÍDEO (CONFIGURAÇÕES > PLACA DE VÍDEO)
+O botão "Ler placa de vídeo e testar" mostra: as placas do computador (nome, memória e driver,
+lidos pelo Windows e pelo nvidia-smi quando existir), o que o navegador enxerga (WebGL2/WebGPU,
+se é GPU de verdade ou por software) e o OpenCV (se o OpenCL da placa está ativo). Depois mede a
+velocidade em fotos por segundo, CPU × GPU, no navegador e no OpenCV, e conclui se vale usar a
+GPU. O resultado vira o padrão da curadoria ("Usar GPU"); em "Usar a GPU na curadoria" você pode
+forçar Sempre ou Nunca. Se a placa não aparece ou o OpenCL não ativa, atualize o driver da placa
+(NVIDIA, AMD ou Intel) e teste de novo.
+
+Curadoria: ao terminar a análise, o texto de status mostra onde o tempo foi (leitura e análise das
+fotos × olhos e sorriso). Isso ajuda a ver o que realmente pesa. A GPU só acelera uma parte pequena
+(a medição de nitidez/exposição); ler o arquivo do disco e decodificar JPEG/RAW é feito pela CPU.
+No Gerenciador de Tarefas, o OpenCL aparece no motor "Compute" da GPU, não no "3D".
+
+CURADORIA: PLACAR ANIMADO
+Durante a análise aparecem quadrados coloridos (verde, vermelho, amarelo, roxo e cinza "sem análise")
+com o número de fotos de cada cor, que sobe conforme as fotos são classificadas, e uma barra
+colorida com a proporção. Ao mover para "SELECIONADAS PARA EDIÇÃO", as fotos são movidas em lotes
+e os números diminuem a cada lote. O placar some sozinho alguns segundos depois de terminar.
+Durante a análise as cores são provisórias: podem mudar um pouco até o fim, quando a nitidez de
+todas as fotos já é conhecida.
+
+CURADORIA: DEPOIS DE MOVER, O VERDE FICA ZERADO
+Antes, ao mover as fotos verdes, o sistema reclassificava as que sobraram e a "próxima melhor"
+de cada grupo de fotos parecidas virava verde. Agora, depois de mover, as cores das fotos que
+ficaram são mantidas (inclusive ao fechar e abrir a pasta de novo). Elas só voltam a ser
+recalculadas se você mexer na barra de rigor ou mandar "Analisar tudo de novo".
+
+
+CURADORIA: ROSTO DESFOCADO, CORTADO E SEM ROSTO
+- Na barra da Curadoria há 3 opções: "Rosto desfocado" (ligada), "Rosto cortado" (ligada) e "Sem rosto" (desligada).
+- Rosto desfocado = vermelho (rosto bem menos nítido que o normal do ensaio).
+- Rosto cortado na borda e Sem rosto = roxo.
+- Fotos analisadas antes desta versão precisam de "Analisar tudo de novo" para ter os dados de rosto.
+
+
+CURADORIA: PESSOAS (RECONHECIMENTO DE ROSTO)
+- Botão "👤 Pessoas" na Curadoria. Na 1ª vez baixa 2 modelos do OpenCV (uns 40 MB) para a pasta "modelos" ao lado do programa. Precisa de internet só nessa vez.
+  Se o download falhar, o programa mostra o nome dos 2 arquivos e a pasta onde colocá-los.
+- Ele lê os rostos de todas as fotos e mostra uma miniatura redonda por pessoa, com a quantidade de fotos.
+- Clique no rosto para ver só as fotos da pessoa. Combina com os filtros de cor (ex.: pessoa + Verdes).
+- "Dar nome" guarda o nome. "Exportar" COPIA as fotos (e RAW/XMP) da pessoa, no filtro atual, para "POR PESSOA / <nome>" dentro da pasta das fotos.
+- Pessoas com apenas 1 foto não aparecem. Se a mesma pessoa aparecer duas vezes, exporte as duas.
+- Só funciona no programa do computador (não na versão online).
+- Em grupos parecidos (amarelas), a melhor foto agora também considera a nitidez do rosto e rosto cortado.
+
+PESSOAS: ANIMAÇÃO AO LER
+- Enquanto identifica, aparece um painel com a foto sendo lida (com quadrado verde em cada rosto), os contadores "fotos lidas / rostos / pessoas" e os rostos encontrados entrando um a um. As pessoas também vão surgindo na faixa de miniaturas durante a leitura.
+
+
+COMPROVANTE DUPLICADO: CORREÇÃO
+- O comprovante não é mais lido duas vezes ao mesmo tempo (a leitura demora e um segundo clique/seleção registrava de novo).
+- O mesmo arquivo (nome, tamanho e data) não é registrado duas vezes no mesmo casamento.
+- O campo de arquivo é limpo depois da leitura.
+
+
+PESSOAS: MINIATURA, NÃO IDENTIFICADOS, MESMO NOME E SUGESTÕES
+- Miniaturas dos rostos agora são quadradas (antes ficavam achatadas). Para refazer as antigas, clique em "Pessoas" e confirme "Ler tudo de novo" (nomes mantidos).
+- "❔ Não identificados": mostra os rostos que o programa não agrupou. Clique no rosto, escolha uma das sugestões (pessoas parecidas) ou digite o nome.
+- Digitar um nome que já existe junta as duas pessoas (e as fotos).
+- Ao terminar de ler, o programa pergunta "Esta pessoa parece ser <nome>?" (até 4 perguntas). Ao abrir uma pessoa, aparece "Parece ser a mesma pessoa que:" com os botões "É a mesma" e "Não é".
+
+
+PESSOAS: TELA CORTADA COM MUITAS PESSOAS
+- Corrigido: com muitas pessoas, a faixa de rostos alargava a tela inteira e escondia o título, os filtros e as fotos.
+- A faixa mostra as 40 pessoas com mais fotos; o botão "Ver todas (N)" mostra o resto.
+
+
+CURADORIA: RIGOR ATÉ 400%
+- O controle "Rigor do borrão" agora vai de 50% a 400% e mostra o valor. 100% é o normal; quanto maior, mais nitidez é exigida e menos fotos ficam verdes.
+
+
+PRODUÇÃO: COLUNA "PRÉ-WEDDING FEITO"
+- Nova coluna entre "Pré-produção" e "Fotografado". Aparece sozinha, também para quem já tinha as colunas personalizadas.
+- A regra automática "na data do pré-wedding (no horário escolhido)" agora move o card para essa coluna (antes ia para "Pré seleção e edição"). O horário padrão é 21:00 e dá para mudar em Configurações > Regras automáticas.
+- A data vem da Agenda do casamento (compromisso "Pré-wedding"). Cards sem essa data na agenda não se movem.
+- A regra só empurra para frente e só roda com o sistema aberto.
+
+
+COMPROVANTES: LEITOR RapidOCR (INSTALA SOZINHO)
+- Ao abrir o programa (Iniciar.bat), se o RapidOCR não estiver instalado, ele é instalado ANTES de abrir a janela. Só na primeira vez, precisa de internet e pode levar alguns minutos. A janela preta mostra o andamento.
+- Depois disso o comprovante é lido pelo RapidOCR (mais preciso). Se algo falhar, o sistema volta sozinho ao leitor antigo (Tesseract, dentro da página).
+- Para não instalar automaticamente, coloque "auto_instalar_ocr": false no arquivo de configuração. Instalação manual: pip install rapidocr-onnxruntime
+- Se a instalação falhar, a mensagem aparece na janela preta e o programa abre normalmente.
+
+
+COMPROVANTES: VÁRIOS DE UMA VEZ E DATA/HORÁRIO MANUAL
+- No Financeiro, o campo "Comprovante" aceita vários arquivos de uma vez. Abre uma janela com a barra de leitura geral e uma barra para cada comprovante.
+- "Ler todos" lê os pendentes; "Ler" / "Ler de novo" lê um só. Cada comprovante lido mostra valor, data e horário, que dá para corrigir.
+- O comprovante de data mais antiga recebe a marca "Entrada (a mais antiga)". "Registrar todos" registra do mais antigo ao mais novo; os valores excedentes seguem para as parcelas.
+- Comprovante que não foi lido: aparece em laranja; digite valor, data e horário na própria janela.
+- Um comprovante único que não foi lido e foi baixado na mão fica na lista de pagamentos com o aviso "Comprovante não lido: digite a data e o horário". Preencha e clique em Confirmar: a lista é reordenada e as parcelas refeitas.
+- A leitura continua em segundo plano se você fechar a janela de lado (o aviso aparece no canto, com som ao concluir).
+
+
+IMPORTAR TEXTO: PREENCHER COM IA (GRÁTIS, NO SEU COMPUTADOR)
+- Em "Importar texto", cole o texto em qualquer formato e clique em "✨ Preencher com IA". As regras de sempre rodam primeiro; a IA completa só o que elas não pegaram (marcado com "(IA)"). Você confere e desmarca o que não quiser, como antes.
+- Usa o Ollama com o modelo Qwen 2.5 (7B recomendado; 3B para computador fraco). Tudo roda no seu computador, sem internet e sem custo, depois de instalado.
+- Primeira vez: a própria tela guia. "Instalar o Ollama agora" (no Windows usa o winget; se falhar, baixe em https://ollama.com/download) e depois "Baixar Qwen 2.5" (cerca de 4,7 GB, com barra de progresso). O Ollama é ligado sozinho pelo programa.
+- Cada leitura leva de alguns segundos (com placa de vídeo) até cerca de 1 minuto (só processador). Precisa de uns 8 GB de memória livre no modelo 7B.
+- A IA pode errar: confira sempre a tela "Conferir antes de importar". Nada é inventado de propósito: o que não está no texto fica em branco.
+
+
+PRODUÇÃO: DUPLO CLIQUE NA COLUNA CRIA CADASTRO NELA
+- Dê dois cliques em uma parte vazia de qualquer coluna (fora dos cards e dos botões): abre um cadastro novo já nessa coluna.
+
+
+IA LOCAL: CONFERE E INSTALA AO ABRIR O PROGRAMA
+- Ao abrir (Iniciar.bat), o programa confere se o Ollama está instalado. Se não estiver, instala ANTES de abrir a janela (Windows: winget). Se estiver parado, liga sozinho.
+- O modelo (Qwen 2.5) baixa em segundo plano, sem travar a abertura: 7B se o computador tem 12 GB de memória ou mais, senão 3B. O andamento aparece em "Importar texto" > "Preencher com IA".
+- Se não conseguir instalar, a mensagem aparece na janela preta e o programa abre normalmente.
+- Para desligar essa verificação: "auto_instalar_ia": false na configuração.
+
+OLLAMA: SEM JANELA ABERTA
+- O instalador do Ollama abre uma janelinha ("Run Ollama"): o programa agora fecha essa janela sozinho depois de instalar e liga o serviço escondido. Se ela aparecer, pode fechar sem problema.
+- O Ollama só fica ligado enquanto o Gestão de Casamentos estiver aberto (se foi ele quem ligou). Ao fechar o programa, ele desliga e libera a memória.
+
+
+CONFIGURAÇÕES > IA E MOTORES (aba nova)
+- Mostra se estão ativos: IA local (Ollama, com o modelo e o andamento do download), leitor de comprovantes (RapidOCR) e OpenCV (com GPU ou processador).
+- "Testar a IA agora" manda uma frase de teste e mostra o tempo de resposta e os campos que ela entendeu. Se aparecer "A IA respondeu", está funcionando dentro do programa.
+
+
+IMPORTAR TEXTO: COMO SABER QUE A IA ESTÁ FUNCIONANDO
+- Ao lado do botão "✨ Preencher com IA" aparece o estado: 🟢 IA pronta (modelo), 🟡 baixando/ligada sem modelo, 🔴 não instalada.
+- Depois de usar, um aviso no topo do resultado diz: "IA funcionando (modelo) · respondeu em X s · entendeu N campos · completou M". Os campos que vieram da IA têm "(IA)" no nome.
+
+
+PRÉ-CADASTRO: "✨ PREENCHER COM IA" NA MENSAGEM DO CLIENTE
+- Na ficha do casamento (aba 1 · Cadastro), em "Colar a mensagem do cliente", há um segundo botão: "✨ Preencher com IA", ao lado de "Preencher automaticamente".
+- Cole a mensagem em qualquer formato e clique. A IA preenche só os campos que estão vazios: casal, data, horário, cerimônia, recepção, pacote, valores, convidados, padrinhos, cerimonialista, nomes/contatos dos noivos, entrada e pré-wedding (agenda).
+- Quando termina, aparece um aviso "IA preencheu: …" com os campos. Se a IA não estiver pronta, o aviso diz o motivo (veja Configurações > IA e motores).
+
+
+IA: MAIS ROBUSTA E COM DIAGNÓSTICO
+- Se a primeira tentativa da IA voltar vazia, ela tenta de novo num formato mais simples. Aceita mensagens mais longas.
+- Se a IA responder mas não achar campos, o aviso mostra o que ela respondeu (para eu ajustar). Se o modelo ainda estiver baixando, o aviso mostra o percentual.
+
+
+IA: ERRO 500 DO OLLAMA
+- O programa agora mostra o texto real do erro do Ollama (antes só "500").
+- Se faltar memória para o modelo 7B, tenta sozinho o 3B (se estiver baixado). Se a placa de vídeo falhar, tenta de novo só com o processador.
+- Em Configurações > IA e motores há o botão "Baixar IA leve (3B)" (cerca de 1,9 GB), indicado para computador com pouca memória.
+
+
+IA: BARRA DE PROGRESSO E TEMPO DE LEITURA
+- Enquanto a IA lê (mensagem do cliente, Importar texto e "Testar a IA agora"), aparece uma barra com o tempo decorrido e uma estimativa baseada na sua última leitura ("costuma levar cerca de N s"). Na primeira vez a estimativa é 25 s.
+- Se passar muito do normal, o aviso explica que a primeira leitura carrega o modelo na memória.
+- Ao terminar, o aviso mostra em quantos segundos a IA respondeu.
+
+
+IA: LEITURA MAIS RÁPIDA E ESCOLHA DO MODELO
+- Pedido menor para a IA (instruções mais curtas, resposta limitada, contexto menor): reduz o tempo, sobretudo no processador.
+- Configurações > IA e motores: "Modelo usado na leitura". O 3B é bem mais rápido (use se passar de 1 minuto); o 7B erra menos. Só aparece se os dois estiverem baixados (botão "Baixar IA leve (3B)").
+- Se uma leitura passar de 60 s, o aviso sugere trocar para o 3B.
+- Placa de vídeo AMD antiga (ex.: RX 580): o Ollama costuma não usar a GPU e roda no processador; por isso a demora.
+
+
+EDIÇÃO DE FOTOS (NOVA ABA NO MENU)
+----------------------------------
+No menu principal, aba "Edição de fotos". Equilibra a luz sozinho e salva em JPG.
+1) Escolha o casal (abre a pasta SELECIONADAS PARA EDIÇÃO, criada pela Curadoria; se não existir, usa a pasta do cliente) ou clique em "Escolher pasta".
+2) Clique numa foto para ver ANTES e DEPOIS. Mexa nos ajustes e a prévia atualiza sozinha.
+3) Ajuste automático: Intensidade (0 a 100%), Equilibrar a luz, Recuperar sombras e realces, Contraste suave, Vibração das cores, Equilibrar a cor (desligado por padrão) e Brilho extra. Nitidez: nenhuma, leve ou média.
+4) Salvar em JPG: marque uma ou mais resoluções (Original, 4096, 3000, 2048, 1600, 1080 ou outra, pelo lado maior). Nunca amplia. Qualidade de 60 a 100.
+5) Clique em "Editar N fotos e salvar". Roda em segundo plano, com barra de progresso e som ao terminar. Dá para parar.
+As originais NÃO são alteradas. As editadas vão para a pasta EDITADAS, dentro da pasta das fotos, com uma subpasta por resolução (Original, 2048px, 1080px...). Data, câmera e lente (EXIF) são mantidas, e a foto já sai girada.
+RAW: o programa usa a prévia que vem dentro do arquivo (menor que a foto inteira). Para a qualidade máxima, edite JPGs exportados do Lightroom.
+Precisa do OpenCV (instala sozinho ao abrir o programa).
+
+EDIÇÃO DE FOTOS: MAIS AUTOMÁTICA
+--------------------------------
+- A exposição é medida pelos ROSTOS (quando o programa acha rostos): pele escura continua escura, só corrige o que está claramente escuro ou estourado. Usa o detector de rostos da Curadoria (se o modelo já foi baixado) ou o clássico do OpenCV.
+- Dominante de cor: corrige sozinho só quando o branco/cinza da foto está colorido (padrão ligado, correção suave).
+- Contraste local suave e menos ruído de cor nas sombras clareadas.
+- RAW: o programa instala o rawpy (LibRaw) ao abrir (uma vez, precisa de internet) e passa a revelar o RAW na resolução inteira, com o balanço de branco da câmera. A prévia na tela continua usando a imagem embutida (rápida); o arquivo salvo usa a revelação completa. Para desligar: "auto_instalar_rawpy": false no config.json.
+- Intensidade padrão agora é 80%. Em geral não precisa mexer em nada.
+
+EDIÇÃO DE FOTOS: AJUSTE DE COR MAIS CONSERVADOR
+-----------------------------------------------
+- Luz quente de ambiente (quarto, parede rosa, robes cor de creme) não é mais esfriada: a correção de cor só age em dominante clara e é bem leve.
+- Realces e sombras são corrigidos com menos força (vestido branco não fica cinza, foto de luz baixa mantém o clima), e as cores ganham um pouco mais de vibração.
+
+EDIÇÃO DE FOTOS: BRANCO NEUTRO E REALCES
+----------------------------------------
+- Balanço de branco: o programa mede o branco/cinza da foto e esfria (ou esquenta) cerca de metade do desvio. Ambiente quente continua quente, mas o branco do vestido sai neutro. A vibração não reforça mais o quase-branco.
+- Realces: quando há muito branco na foto (vestido, flor), o programa não clareia, segura mais os realces e aplica um "ombro" para não estourar.
+
+EDIÇÃO DE FOTOS: ARQUIVO DO LIGHTROOM (.xmp)
+--------------------------------------------
+Na aba Edição de fotos, em "O que gerar", marque:
+- Exportar JPG editado (como antes), e/ou
+- Arquivo do Lightroom (.xmp): cria um .xmp ao lado de cada foto, com o mesmo nome, trazendo o ajuste automático (exposição, contraste, realces, sombras, vibração, clareza e, em JPG, o balanço de branco). Só o .xmp é bem mais rápido, pois não salva imagem.
+- A cor da Curadoria (verde, vermelho, amarelo, roxo), se já estiver no .xmp, é mantida.
+- No Lightroom: importe as fotos (ou selecione e use Metadados > Ler metadados do arquivo). Os valores são aproximados em relação aos JPGs do programa, bons como ponto de partida. Em RAW o balanço de branco não vai no arquivo (o Lightroom usa Kelvin).
+
+EDIÇÃO DE FOTOS: TOQUE FIXO NO AJUSTE
+-------------------------------------
+Somado ao ajuste automático de cada foto (vale para o JPG e para o .xmp): exposição -0,85 (era +0,15, reduzida em 1), realces -3, sombras 0 (antes +3, reduzido em 3), brancos +2 e pretos em 0 (o programa não mexe no ponto de preto). Para mudar, edite a linha ED_FIXO no começo do bloco "Edição automática de fotos" do app.py.
+
+EDIÇÃO DE FOTOS: TELA CHEIA E ZOOM
+----------------------------------
+- A aba Edição de fotos usa a largura toda da tela, com antes/depois bem maiores.
+- Zoom nas duas fotos ao mesmo tempo: rodinha do mouse sobre a foto, botões − ＋ e Ajustar, teclas + - 0, ou duplo clique (alterna entre foto inteira e 3x). Com a foto ampliada, arraste para mover. Acima de 150% o programa carrega a prévia em alta resolução (3000 px) para você conferir nitidez e rosto.
+
+EDIÇÃO DE FOTOS: MENOS LAVADO / ACINZENTADO
+-------------------------------------------
+- O ponto mais escuro da foto volta a ir para o preto (a foto ganha profundidade). No .xmp o campo Pretos continua em 0.
+- Ao clarear, a cor acompanha (antes a foto perdia cor ao ser clareada).
+- A correção de dominante de cor age no branco/cinza e pouco nas cores fortes (pele, parede, vestido colorido), em vez de tirar cor da foto toda.
+- Sombras levantadas só nos tons médios escuros (o preto não sobe), e cena escura de propósito (luz baixa) não é clareada demais.
+
+Saturação do laranja: -1 (no JPG e no .xmp, campo SaturationAdjustmentOrange). Para mudar, ajuste 'laranja_sat' na linha ED_FIXO do app.py.
+
+EDIÇÃO DE FOTOS: SLIDERS E PRESETS
+----------------------------------
+- Sliders (somados ao ajuste automático de cada foto): Luz (exposição em EV, contraste, realces, sombras, brancos, pretos), Cor (temperatura, matiz, vibração, saturação, saturação do laranja) e Detalhe (clareza, nitidez). Duplo clique no slider volta a 0. A prévia antes/depois muda enquanto você mexe.
+- Os valores iniciais são o "Padrão Luiz Paulo": exposição -0,85, realces -3, brancos +2, vibração +3, laranja -1 (os demais em 0).
+- Presets: escolha na caixa "Preset". Prontos: Padrão Luiz Paulo, Só o automático, Mais vivo e Claro e suave. "Salvar como…" guarda os sliders e as opções atuais com o nome que você der (ficam salvos no programa, na pasta de dados, e valem para todos os casais); "Atualizar" regrava o preset escolhido; "Excluir" apaga os seus; "Desfazer" volta aos valores do preset. O aviso "● alterado" aparece quando você mexeu depois de escolher.
+- Os mesmos valores vão para o JPG e para o .xmp do Lightroom (exposição, contraste, realces, sombras, brancos, pretos, vibração, saturação, laranja, clareza e, em JPG, temperatura e matiz).
+- A linha ED_PADRAO no app.py guarda só o valor inicial dos sliders.
+
+REVELAÇÃO DO RAW: DARKTABLE OPCIONAL
+------------------------------------
+- Na aba Edição de fotos, em "Salvar em JPG", há "Revelar RAW com": automático, darktable ou rawpy.
+- Automático: usa o darktable se ele estiver instalado; se não, usa o rawpy. Se o motor escolhido falhar numa foto, o programa tenta o outro.
+- Para usar o darktable: instale o darktable (gratuito, darktable.org). O programa acha o darktable-cli sozinho (Arquivos de Programas\darktable\bin ou no PATH). Se estiver em outro lugar, coloque o caminho completo em "darktable_cli" no arquivo de configuração.
+- O darktable revela o RAW (cor da câmera, demosaico e ruído) e depois o nosso ajuste automático e os sliders são aplicados em cima. Ele roda uma foto por vez, em segundo plano, sem mexer no seu darktable aberto.
+- Ao terminar, a mensagem diz com qual motor o RAW foi revelado. A prévia na tela continua usando a miniatura do RAW, para ser rápida.
+- Atenção: o visual do darktable é um pouco diferente do rawpy. Se a cor mudar muito, volte para rawpy ou me mande um exemplo para ajustarmos os padrões.
+
+POSTAGEM: FORMATOS, MOLDURAS E TEXTO
+------------------------------------
+- O menu "Stories" agora se chama "Postagem". As pastas de arquivos continuam com os mesmos nomes (Stories e Projeto Stories), então nada do que já foi salvo se perde.
+- Novos formatos: Feed 3:4, cartão postal / foto 10x15 (paisagem e retrato), convite / A4 retrato, capa Facebook / banner e papel de parede de celular. Todos aparecem também em "Exportar também nos tamanhos".
+- Painel "Molduras e estilo" (logo abaixo de Casamento):
+  * Estilos prontos (16): um toque aplica moldura, cor, forma, fundo e espaços.
+  * Molduras (22): minimalistas (fio, fio duplo, cantos, pontilhado, passe-partout, galeria, ondulada), românticas (janela em arco, oval e coração, ramos de oliveira, folhagem lateral, cantos florais, alianças, fio com coração, renda, brilhos), clássicas (art déco, vintage) e criativas (rolo de filme, cinema).
+  * Cor da moldura e espessura do fio; forma das fotos (retangular, arco, oval, coração, polaroid).
+  * Texto: título (ex.: nomes), linha pequena (data), 3 tipos de letra, embaixo ou em cima, tamanho e cor. O botão "Usar nome e data do casal" preenche sozinho.
+  * "Área segura do Story": deixa livre o topo e o rodapé que o Instagram cobre (só em 9:16).
+- A moldura vale para todas as páginas do projeto e vai junto no "Salvar projeto editável". As letras bonitas (Cormorant, Great Vibes, Montserrat) vêm da internet; sem internet o programa usa letras parecidas do Windows.
+
+REGRA DOS TERÇOS (OPCIONAL)
+---------------------------
+- Edição de fotos: botão "⌗ Terços" ao lado do zoom (liga e desliga) e a caixa "Guia de composição" no painel da esquerda. Em "Enquadramento" você escolhe um formato (story 9:16, feed 4:5, quadrado, cartão, capa...) e a foto mostra a área que ficaria dentro dele, com o resto escurecido. A grade acompanha o zoom e o arrasto da foto, nos dois lados (antes e depois).
+- Postagem: botão "⌗ Terços" no topo e a caixa "Guia de composição" no painel da direita: sem guia, na página inteira (com os pontos de força nos cruzamentos), dentro de cada foto, ou página e fotos. A grade acompanha o tamanho escolhido.
+- As guias só aparecem na tela. Elas não entram nas imagens exportadas nem cortam as fotos da edição. A escolha fica lembrada.
+
+CORREÇÃO: SOMBRAS E REALCES IGUAIS EM TODA A FOTO
+-------------------------------------------------
+- Antes, os sliders de Sombras e Realces dependiam da claridade da região: as sombras mexiam mais nas bordas escuras e os realces mais no centro claro. Agora cada pixel é tratado pelo próprio tom: Sombras mexe em todas as partes escuras e Realces em todas as partes claras, do mesmo jeito em qualquer lugar da foto.
+- Teste: uma mancha escura na borda e outra no centro sobem exatamente igual com Sombras +100 (35 → 74 nas duas); manchas claras caem igual com Realces -100 (235 → 146 em todas as posições).
+- O ajuste automático de sombras/realces continua como antes (mais suave e local). Só os sliders mudaram.
+
+POSTAGEM: PROJETOS NA PASTA DAS FOTOS E MENU EM ABAS
+----------------------------------------------------
+- A tela de Postagem agora mostra os seus projetos já criados, cada um com miniatura, formato, número de páginas e fotos, e os botões Abrir, Pasta e Excluir (Excluir só tira da lista: nenhuma foto nem arquivo é apagado). O botão principal é "＋ Novo projeto".
+- Novo projeto, em 3 passos: 1) escolha o formato (story, feed, quadrado, cartão, convite, banner, personalizado…); 2) nome (opcional), casamento (opcional) e se a montagem é automática ou manual; 3) "Escolher a pasta" (todas as fotos dela) ou "Escolher fotos" (só as que você marcar).
+- As fotos originais são usadas onde estão. O projeto guarda só a pasta e o nome de cada foto, então nada é copiado nem duplicado. O arquivo do projeto fica na mesma pasta das fotos, em "Projeto Stories\projeto-<código>.json", e a miniatura vai para a lista de Postagem. As imagens exportadas vão para a subpasta "Stories" da mesma pasta, com o nome do projeto no arquivo.
+- Dentro do projeto, o botão "＋ Adicionar fotos" (no topo) abre pasta ou fotos; as que já estão no projeto são ignoradas e as novas entram na bandeja e em novas páginas.
+- O projeto salva sozinho alguns segundos depois de qualquer mudança, ao voltar para a lista e ao fechar. Se você mover ou renomear a pasta das fotos, o programa avisa que não achou o projeto ou as fotos.
+- Menu lateral em abas, na ordem do trabalho: 1 Projeto e formato · 2 Colagem e layout · 3 Molduras e estilo · 4 Texto · 5 Foto selecionada · 6 Guia de composição · 7 Exportar. Ao abrir uma aba as outras fecham, então só existe uma barra de rolagem curta.
+- A lista antiga "por casamento" continua disponível, recolhida, no fim da tela de Postagem.
+
+=== POSTAGEM: MÁXIMA QUALIDADE NA EXPORTAÇÃO ===
+- Ao exportar, o app relê a foto ORIGINAL em tamanho total (a cópia reduzida de tela só é usada na pré-visualização).
+- A redução é feita em etapas (metade por vez, suavização alta), preservando a definição.
+- Aba "Exportar": Qualidade (resolução) 1x / 2x (padrão) / 3x do tamanho do formato (limite de 36 megapixels por imagem);
+  Qualidade do JPG 100% / 97% (padrão) / 93%; Nitidez na saída: nenhuma / leve (padrão) / média / forte. PNG não perde nada.
+- Fotos RAW usam a prévia embutida no arquivo (a mesma da tela).
+- Observação: o JPG do navegador (canvas) usa subamostragem de cor padrão; para zero perda, use PNG.
+
+=== EDIÇÃO ALINHADA COM O LIGHTROOM ===
+- Os sliders manuais agora seguem curvas MEDIDAS em prints do Lightroom (Adobe Cor, mesma foto, cada slider em -100 e +100):
+  Exposição (-5/+5 EV), Contraste, Realces, Sombras, Brancos, Pretos, Temperatura, Matiz, Vibração, Saturação, Clareza, Textura, Desembaçar.
+- Novos sliders: Textura e Desembaçar (também vão para o .xmp do Lightroom). Exposição vai de -5 a +5 EV.
+- Entre 0 e o extremo o efeito é proporcional ao valor (assumido). Realces +100 foi estimado (espelho do -100).
+- Temperatura/Matiz: -100..+100 equivalem a 1500 K..50000 K e -150..+150 do Lightroom (escala relativa à foto).
+- O ajuste automático continua igual; o "toque" padrão (exposição -0,85, etc.) agora tem o efeito que teria no Lightroom,
+  então as fotos claras podem sair mais escuras que antes. Ajuste o padrão se preferir.
+
+
+=== EDITOR DE VÍDEO (aba "Vídeo") ===
+Mesmo fluxo da Postagem: lista de projetos > "Novo projeto" > escolhe o formato (todos os tamanhos de Postagem + Full HD, HD, 4K e personalizado) > escolhe a pasta ou arquivos > o editor abre.
+- Os originais (vídeos, fotos, músicas) NÃO são copiados. O projeto fica em <pasta das mídias>\Projeto Video e os vídeos prontos em <pasta das mídias>\Videos.
+- "＋ Adicionar mídia" (botão no topo e no fim da linha do tempo) acrescenta mais vídeos/fotos. Arraste os clipes para mudar a ordem.
+- Abas à direita (só uma abre por vez, de cima para baixo): 1 Projeto e formato, 2 Clipe selecionado (início/fim, dividir, velocidade 0,25x a 4x, volume, mudo, duração e movimento da foto, cor), 3 Transições e tempo, 4 Música e som, 5 Molduras e estilo, 6 Texto (com hora de aparecer/sumir), 7 Exportar.
+- Exportação: H.264 ou H.265, qualidade Rápida/Alta/Máxima e vários tamanhos de uma vez.
+- Motor: FFmpeg. Se não for encontrado, o programa mostra o botão "Instalar o FFmpeg" (precisa de internet). Alternativa: colocar o ffmpeg.exe na pasta do programa.
+- A prévia na tela usa filtros aproximados e toca em corte seco; as transições e a cor exata aparecem no vídeo exportado.
+- Fotos RAW usam a prévia embutida. Vídeos que o navegador não toca ganham uma prévia leve automática.
+
+
+=== VÍDEO: TEMPO EXATO, TRANSIÇÕES, TRILHAS E LEGENDAS ===
+- Aba "Tempo exato e Story": defina o tempo (15 s, 30 s, 1 min… ou qualquer valor) e use "Ajustar clipes ao tempo": ajusta a duração das fotos e, se precisar, corta o final dos vídeos. O vídeo exportado tem exatamente esse tempo (se faltar material, o último quadro fica parado; se sobrar, o final é cortado). "Dividir em partes" cria também os arquivos -parte01, -parte02… (15, 30 ou 60 s) para postar em sequência no Story.
+- Início e fim de cada vídeo podem ser digitados com centésimos de segundo (aba "Clipe selecionado").
+- Transição por clipe: em "Clipe selecionado" escolha o tipo e a duração da transição de entrada daquele clipe (ou "Padrão do projeto"; "Corte seco" também vale).
+- Trilhas sonoras: várias músicas, cada uma com ponto de entrada no vídeo, ponto de início na música, duração, volume, surgir/sumir e repetir. "Encaixar em sequência" coloca uma após a outra. Projetos antigos com uma música são convertidos sozinhos.
+- Legendas: "＋ Legenda aqui" (na posição da prévia), "Colar texto" (uma por linha, distribui o tempo) ou "Importar .srt". Tempos em segundos com centésimos; letra, tamanho, cor, posição e fundo (sombra/faixa) comuns a todas. A área segura do Story (aba Texto) é respeitada.
+- A prévia mostra as legendas e toca as trilhas nos pontos certos; transições e fades só aparecem no vídeo exportado.
+
+
+=== VÍDEO: LINHA DO TEMPO, IMPORTADOS E TEMPLATES ===
+- Coluna da esquerda "Vídeos importados": tudo que foi importado no projeto. Arraste para a linha do tempo (ou clique em ＋). ✕ remove do projeto (o original nunca é apagado).
+- Linha do tempo (embaixo): clipes com largura proporcional ao tempo, régua, cursor vermelho, faixas de trilhas (🎵) e legendas (💬). Clique na régua para ir a um ponto; arraste os clipes para mudar a ordem; puxe as bordas de um clipe para aparar (início/fim).
+- Ferramentas: ↖ Selecionar (V), ✂ Cortar (C: clique no clipe no ponto do corte), ✂ Dividir no cursor (S), 🔍＋ Aumentar / 🔍− Diminuir (tamanho da imagem do clipe), ⇋ Espelhar, ⟲ Inverter (toca de trás para frente), 🗑 Remover (Delete), zoom da linha do tempo (－ ＋). Barra de espaço toca/para.
+- Inverter, espelhar e tamanho aparecem na prévia e no vídeo exportado. A prévia invertida é preparada na primeira vez (alguns segundos). Use inverter em trechos curtos (até alguns minutos): gasta memória.
+- 🎨 Templates: escolhe um modelo (Reels dinâmico, Story romântico, Teaser cinematográfico, Filme da cerimônia, Feed 30 s, Clássico elegante, P&B). O programa define formato, escolhe o trecho de cada vídeo, ajusta fotos e tempo, aplica transição, cor, moldura e título, e pergunta pela trilha sonora. Depois tudo pode ser ajustado.
+
+
+=== VÍDEO: GPU, DESFAZER/REFAZER, EFEITOS ===
+- Exportação com placa de vídeo: aba "Exportar vídeo" > "Aceleração". Automática = usa a GPU (NVIDIA NVENC, Intel Quick Sync, AMD AMF ou Apple VideoToolbox) se o programa conseguir de fato codificar com ela; senão usa o processador (CPU). Se a GPU falhar no meio, a exportação é refeita sozinha no processador. O resultado mostra qual motor foi usado. Drivers atualizados da placa ajudam. Os filtros (cor, moldura, transições) rodam no processador; a GPU acelera a codificação final e a leitura de vídeos.
+- Desfazer/Refazer: botões ↶ ↷ na barra da linha do tempo, ou Ctrl+Z / Ctrl+Y.
+- Efeitos por clipe (aba Clipe selecionado): vinheta, desfoque, nitidez, granulado, surgir/sumir do clipe, e mais filtros prontos (Dramático, Retrô, Pôr do sol, Matte, Sonhador, Nítido). Vinheta, nitidez e granulado aparecem no vídeo exportado.
+
+
+=== EDITOR DE VÍDEO: CAMADAS, ÁUDIO, LEGENDAS AUTOMÁTICAS, LOOKS ===
+- Aba 3 "Camadas": coloque vídeo/foto/texto/sticker POR CIMA do vídeo. Arraste na prévia
+  para posicionar, puxe a bolinha para o tamanho. Tem girar, opacidade, espelhar, surgir/sumir,
+  e "tirar fundo verde" (chroma key). Na linha do tempo cada camada é uma barra (arraste e puxe as pontas).
+  Importados: botão 🧩 usa o arquivo como camada.
+- Linha do tempo: abaixo de cada clipe aparece a faixa de ÁUDIO com a onda; a música também mostra a onda.
+- Aba Clipe > Áudio: surgir/sumir, realçar voz, reduzir ruído, normalizar, graves/agudos, volume.
+  Aba Música: abaixar a música quando há fala (ducking) e "Cortes na batida" (ajusta a duração dos clipes ao ritmo).
+- Looks prontos (LUT) e estabilização de imagem (vidstab; se faltar, usa deshake) na aba Clipe.
+- Aba Legendas > Legendas automáticas: precisa instalar uma vez (faster-whisper, baixa o modelo).
+  NÃO foi testado com a biblioteca real nesta versão (só com simulação).
+- Remover fundo de pessoa (IA) NÃO está incluído; use o chroma key com fundo verde.
+- Prévia dos looks/vinheta/granulação é aproximada; o arquivo exportado é o resultado real.
+
+
+=== EDITOR DE VÍDEO: LAYOUT ESTILO CAPCUT ===
+- Esquerda: abas Mídia, Áudio, Texto, Stickers, Efeitos, Transições, Filtros, Modelos.
+  Mídia: arraste a borda direita da barra para alargar; a lupa (ou Ctrl+rolagem) muda o nº de colunas (1 a 4);
+  clique num arquivo para VISUALIZAR no player antes de arrastar (botões: linha do tempo / camada).
+- Direita: abas Detalhes (propriedades do vídeo, foto, camada ou áudio selecionado) e Ajustes (os controles).
+  Duplo clique num clipe/camada/faixa abre o Ajustes direto.
+- Linha do tempo: Ctrl + rolagem = zoom; rolagem = navega para os lados; Shift + rolagem = sobe/desce.
+- Botão direito: no áudio do clipe (Desvincular áudio, silenciar, realçar voz...), no clipe, na camada,
+  na faixa de música, na legenda, no importado e no espaço vazio.
+- Arrastar um clipe para baixo, para a área das camadas, transforma-o em camada sobreposta;
+  arrastar a camada para cima (linha principal) ou "Mover para a linha principal" faz o inverso.
+- Áudio desvinculado vira faixa separada (reanexe pelo botão direito). Só desvincula com velocidade ×1 e sem inverter.
+
+
+=== CORTES Q / W E "NÃO JUNTAR VÍDEOS" ===
+- Dividir/cortar agora só DIVIDE: as duas partes ficam unidas com corte seco (antes a transição
+  padrão sobrepunha as partes e parecia que um pedaço sumia).
+- Tecla Q (ou botão "Cortar antes"): apaga o que está ANTES do cursor vermelho, no clipe selecionado.
+  Tecla W (ou "Cortar depois"): apaga o que está DEPOIS do cursor. Vale também para a camada selecionada.
+- Botão "🧲 Não juntar vídeos" (ligado por padrão): ao arrastar um clipe para uma camada, ele deixa um
+  "espaço vazio" do mesmo tamanho (cor de fundo do projeto) e os outros vídeos não se juntam, ficando alinhados
+  com a camada. Ao desligar, os espaços vazios são removidos e os vídeos se juntam. Ctrl+Z desfaz.
+- O botão de zoom da barra da linha do tempo foi removido (use Ctrl + rolagem).
+
+
+=== QUALIDADE DA VISUALIZAÇÃO E TELA CHEIA ===
+- Ao lado do tempo, abaixo da prévia: "Qualidade" (Automática, 1080p, 720p, 540p, 360p).
+  Só muda a prévia (cria uma cópia leve na primeira vez, pode levar alguns segundos); o vídeo exportado não muda.
+  A escolha fica lembrada. Use 540p ou 360p se a prévia travar com vídeos 4K.
+- "⛶ Tela cheia" (ou tecla F): barra com Tocar/pausar (ou Espaço) e Sair; Esc também sai.
+
+
+=== PASTA DA CLIENTE, ÁUDIO NA CAMADA, ALTURA DA TIMELINE ===
+- Tudo que você adiciona ao projeto (vídeos, fotos, camadas, músicas) e ainda não está na pasta da cliente
+  é COPIADO para ela (os originais não são alterados). Se já existir um arquivo igual lá, ele é reutilizado.
+- Camada de vídeo mostra o áudio (onda) dentro do mesmo bloco.
+- Botão direito na camada: Separar o áudio do vídeo (cria uma camada de áudio logo abaixo), Melhorar áudio
+  (realça voz, reduz ruído e nivela o volume), Silenciar, etc. Também no áudio do clipe e nas faixas de áudio.
+  Faixas de áudio podem ser arrastadas e aparadas pelas pontas. "Reanexar ao vídeo" desfaz a separação.
+- Altura da linha do tempo: arraste a borda de cima da linha do tempo (a faixa acima dos botões).
+- O áudio separado não é abaixado pelo "abaixar a música quando houver fala".
+
+=== TEMAS E MODELOS DE VÍDEO, TROCA DE VÍDEO, SOBREPOSIÇÃO ===
+- Novo projeto de vídeo: primeiro pergunta o tema (Casamento, Aniversário, Batizado, Ensaio, Evento ou Editar do zero).
+  Cada tema tem 5 modelos prontos (formato, tempo de cada cena, transições, cor/look, efeito por cima, moldura, fonte e trilha sonora).
+  Depois de escolher o modelo, escolha a pasta/arquivos: os vídeos entram já no modelo. Opcional: título, linha pequena,
+  trilha sonora e ajuste ao tempo total. O botão "Templates" aplica um modelo a um projeto já aberto.
+- As trilhas dos modelos são músicas simples criadas pelo próprio programa (sem direitos autorais) e salvas na pasta da cliente.
+- Trocar um vídeo: apague o clipe na linha do tempo (Remover/Delete): fica um espaço vazio com exatamente o mesmo tempo
+  (com "Não juntar vídeos" ligado). Coloque outro vídeo no espaço (arraste da Mídia, botão ＋ com o espaço selecionado,
+  ou botão direito no espaço > Preencher). Se o vídeo for maior, é cortado para caber exatamente; se for menor, sobra um espaço vazio.
+- Sobreposição (Ajustes > Clipe): 13 efeitos (vazamentos de luz, brilhos, bokeh, poeira, neve, chuva, granulação, luz piscando,
+  VHS, sonho). Clique na lista e use ↑ ↓ para ver na prévia; só aplica com clique ou Enter (Esc cancela a prévia).
+  Controle de intensidade e "Aplicar a todos os clipes". A prévia é aproximada; o resultado final é gerado na exportação.
+
+=== EDIÇÃO MANUAL E REMOVER SILÊNCIOS ===
+- Na tela de tema do novo projeto de vídeo, o botão EDIÇÃO MANUAL abre o projeto sem modelo: você importa os vídeos
+  e edita com total liberdade.
+- Remover silêncios: selecione um vídeo > Ajustes > Clipe > "Remover silêncios deste vídeo" (ou botão direito no clipe).
+  Escolha o rigor e a pausa mínima; o clipe é dividido nos trechos com som, sem espaço entre eles (Ctrl+Z desfaz).
+  Precisa que o vídeo tenha áudio. A detecção usa o volume, então ruído de fundo alto pode ser tratado como som.
+
+=== ESCOLHER O TRECHO (2 CLIQUES) E EXCLUIR A MÚSICA DO TEMA ===
+- Nos vídeos dos modelos automáticos (e nos que você coloca num espaço vazio), dois cliques no vídeo da linha do tempo abrem
+  "Escolha o trecho do vídeo": o espaço mantém a duração e você arrasta para escolher qual parte do vídeo aparece
+  (com prévia e tira de quadros, como no CapCut). Em qualquer vídeo também há no botão direito: "Escolher o trecho do vídeo".
+- Música do tema: clique na faixa de música e aperte Delete, ou botão direito > "Excluir a música do tema".
+  Ao criar o projeto também dá para desmarcar "Incluir a trilha sonora do modelo".
+
+=== REMOVER SILÊNCIOS EM TODOS OS VÍDEOS ===
+- "Remover silêncios" agora pergunta onde aplicar: em todos os vídeos da linha do tempo (padrão, quando há mais de um)
+  ou só no clipe selecionado. Os silêncios são cortados e o que sobra fica emendado, sem espaços. Vídeos sem áudio são ignorados.
+
+=== BARRA DE CARREGAMENTO ===
+- Em qualquer processo demorado do editor de vídeo (importar, copiar para a pasta da cliente, criar a trilha do modelo,
+  aplicar modelo, remover silêncios, cortar nas batidas, preparar prévia/qualidade) aparece uma barra no topo da tela
+  com o que está sendo feito e, quando dá para saber, a porcentagem ("2 de 5"). Quando não dá, a barra fica correndo.
+  A exportação continua com a barra de progresso própria.
+
+=== TECLA ESPAÇO ===
+- Espaço: toca a partir de onde a agulha vermelha da linha do tempo está (se já estiver tocando, para).
+- Ctrl + Espaço: toca desde o início do projeto.
+
+=== MODO PROXY E "TERMINEI: EXPORTAR" ===
+- Modo proxy (caixa "⚡ Modo proxy" ao lado da qualidade da prévia, ligado por padrão): depois de importar, o programa cria em
+  segundo plano cópias leves (540p) dos vídeos, com barra de progresso, e a prévia usa essas cópias: edição bem mais rápida.
+  Se desligar, a prévia usa os arquivos originais. As cópias ficam na pasta de dados do programa, não na pasta da cliente.
+- A exportação NUNCA usa as cópias leves: sempre lê os vídeos originais, em qualidade total.
+- Botão "✅ Terminei: exportar" (no topo do editor): para a prévia, salva o projeto e exporta o arquivo real com as
+  configurações da aba Exportar.
+
+=== NOVA AGENDA: CALENDÁRIO + PAINEL SEMANAL/MENSAL/ANUAL ===
+- Menu Agenda: calendário do mês com tudo junto: cerimônias, visitas/reuniões/ensaios, entregas, prazos e parcelas a receber
+  (cores diferentes; clique nas cores acima para esconder/mostrar cada tipo). Clique num compromisso para abrir o casamento;
+  clique no dia para ver a lista do dia (com "+ Google Agenda"). Setas e "Hoje" mudam o mês.
+- Abaixo, o painel com abas Semanal, Mensal e Anual: quadros com compromissos, casamentos, visitas, entregas/prazos,
+  recebido, a receber e em atraso; gráfico de compromissos por dia (ou por mês no anual); gráfico de dinheiro recebido x a receber;
+  e a lista dos próximos compromissos. O botão "Exportar .ics" continua.
+
+=== SEM MOLDURA (SÓ O VÍDEO NA TELA) ===
+- Ajustes > Molduras e estilo: botão "🎬 Só o vídeo na tela (sem moldura)" tira moldura, margem, cantos e fundo,
+  e o vídeo preenche a tela toda. Ao escolher um modelo também há a opção "Sem moldura (só o vídeo na tela)".
+
+=== MELHORIAS DO EDITOR DE VÍDEO (lote de 10) ===
+1. Meus modelos: "⭐ Salvar como meu modelo" (topo do editor ou aba Modelos) guarda cenas, transição, cor, efeito, moldura e música.
+   Aparece em "⭐ Meus modelos" na escolha de tema (🗑 apaga). Ficam guardados neste computador/navegador.
+2. Copiar/colar ajustes (Ajustes > Clipe): copia cor, efeito, áudio e estabilização de um clipe e cola num clipe ou em todos.
+3. Fila de exportação (aba Exportar): "➕ Adicionar à fila" exporta um depois do outro sem você esperar, mesmo trocando de projeto.
+   (Exportar vários tamanhos de uma vez já existia: caixas "Exportar também nos tamanhos".)
+4. Ritmo dos cortes na batida: já existe, na aba da música ("cada quantas batidas").
+5. Música própria: ao escolher um modelo, em "Música" dá para escolher "uma música minha", a do modelo ou nenhuma.
+6. Equilibrar cor entre clipes (Ajustes > Clipe): iguala brilho e temperatura dos clipes ao valor típico do vídeo.
+7. Mais transições (cerca de 40) e "✨ Título animado" (nome e data entram subindo com fusão). Na prévia o título é estático; a animação aparece na exportação.
+8. Prévia mais fluida: as cópias leves (proxy) agora têm quadros-chave frequentes, para arrastar/pular com menos travada.
+   (Cópias antigas são recriadas uma vez.)
+9. Marcadores: tecla M põe um marcador no cursor; [ e ] pulam entre eles; botão direito no marcador renomeia/apaga.
+10. Entrega: campo "Nome do arquivo"; depois de exportar, botões "Copiar caminho" e "Copiar mensagem para o cliente".
+
+=== RECIBO E PAINEL DE RESULTADOS ===
+- Recibo: na ficha do casamento, em cada pagamento há o botão "Recibo" (gera um .docx com o mesmo cabeçalho do contrato,
+  valor por extenso, a que parcela se refere, forma e data de pagamento, resumo do contrato e assinatura). Pagamento dividido
+  entre parcelas sai num recibo só. Quando o contrato está quitado aparece também "Recibo de quitação (valor total)".
+  O arquivo é salvo na pasta do casamento (se houver) ou baixado. O botão mostra "Recibo ✔" depois de gerado.
+- Aba Resultados (ao lado do Financeiro): escolha o ano com as setas. Mostra recebido no ano (com comparação com o ano
+  anterior), contratado, nº de casamentos, ticket médio, a receber, em atraso; gráfico de dinheiro por mês; casamentos por mês
+  (sazonalidade); tabela por pacote; de onde vieram os clientes; parcelas em atraso.
+- Novo campo na ficha: "Como o casal conheceu você?" (opcional) para o quadro de origem dos clientes.
+
+
+RECIBO AVULSO (que não é de casamento)
+--------------------------------------
+Na aba Financeiro, no fim da página, em "Recibos avulsos", toque em "Novo recibo".
+Preencha: nome de quem pagou, CPF/CNPJ (opcional), valor, data, forma de pagamento e
+a descrição ("referente a…"). O programa monta o texto padrão em volta da descrição
+e gera o Word, numerado por ano (Nº 01/2026). Fica um histórico com "Baixar de novo"
+e "Excluir". As descrições já usadas aparecem como atalhos para reaproveitar.
+
+
+CATEGORIAS, CLIENTES E PACOTES POR CATEGORIA
+--------------------------------------------
+- Ao tocar em "+ Novo" o programa pergunta: Casamento, Ensaio, Batizado ou Aniversário.
+  Casamento continua igual. Os outros pedem: título, data, horário, cliente (nome, WhatsApp,
+  aniversário, Instagram), local (endereço e mapa), pacote e foto. No batizado pergunta
+  "Vai ter recepção?" e, se sim, o local dela.
+- Pacotes: a aba Pacotes agora tem uma seção por categoria. Vieram 7 pacotes de EXEMPLO
+  (ensaio, batizado, aniversário) com valores inventados: ajuste preço e itens.
+  Cada cadastro só mostra os pacotes da sua categoria.
+- Aba Clientes: cadastro geral. Quem você cadastra em qualquer serviço entra sozinho aqui
+  (sem duplicar pelo CPF ou nome). Mostra aniversariantes (próximos 30 dias ou um mês
+  escolhido) com botão "Parabéns no WhatsApp", busca e o histórico de serviços de cada um.
+  O Painel tem um quadro com os aniversariantes dos próximos 7 dias.
+  Nos cadastros novos, "Cliente já cadastrado" preenche os dados de quem já é cliente.
+- Contrato dos outros serviços: usa as mesmas cláusulas do contrato de casamento, sem o que é
+  só de casamento (making of, visita técnica; no ensaio também sem exclusividade e
+  alimentação) e com a numeração ajustada. REVISE O TEXTO antes de usar com clientes.
+- Importante ao atualizar: o app.py novo guarda as coleções "recibos" e "clientes". Use o
+  app.py desta versão, senão o histórico de recibos avulsos e os clientes não ficam salvos.
+
+
+MENSAGENS, DESPESAS, COBRANÇA, PÓS-VENDA, ORÇAMENTO E FILA
+-----------------------------------------------------------
+- Ensaio, batizado e aniversário agora têm "Relatório para os fotógrafos" e "Informações
+  para o cliente" (aba 3 · Agenda da ficha), com texto próprio.
+- Financeiro > Despesas: lance equipe, impressão, deslocamento, anúncios etc. Pode ligar a
+  despesa a um serviço. Em Resultados aparecem: resultado por categoria, lucro por mês
+  (recebido - despesas - equipe paga), despesas por categoria e lucro estimado por serviço.
+- Financeiro > Cobranças para enviar: parcelas atrasadas ou que vencem em até 3 dias, com
+  botão que abre o WhatsApp com a mensagem pronta e marca o lembrete como enviado.
+- Clientes > Pós-venda: aviso de 1 ano, 2 anos... do serviço e de clientes sem serviço há
+  mais de 1 ano, com mensagem pronta. "Enviar" ou "Dispensar" tira da lista.
+- Clientes > Orçamento rápido: escolha categoria e pacote, informe cliente e desconto. Copia
+  a mensagem, abre no WhatsApp, gera a proposta em Word ou, se fechar, cria o cadastro.
+- Aba Fila de trabalho: serviços entre a reserva e a entrega, ordenados pelo prazo, com
+  atrasados e os que vencem em 7 dias.
+- O app.py desta versão guarda também a coleção "despesas".
+
+
+PAINEL + FINANCEIRO UNIFICADOS
+------------------------------
+A aba Painel foi unida à aba Financeiro (que agora é a primeira e a que abre ao iniciar):
+avisos, recebido/a receber/em atraso, parcelas, prazos, próximos eventos e aniversariantes
+no topo; depois cobranças, movimento do mês, recibos avulsos e despesas.
+
+
+FINANCEIRO SIMPLIFICADO (visual)
+--------------------------------
+A tela Financeiro agora mostra só o essencial: mês escolhido (setas), 3 cartões grandes
+(Entrou, Lucro do mês, A receber), gráfico dos últimos 6 meses (toque num mês para trocar),
+"Para cobrar" (3 primeiras, com botão de WhatsApp), "Quem ainda deve" com barra de progresso
+e, no fim, blocos fechados: Avisos, Recibos avulsos, Despesas e Tabelas detalhadas.
+Atalhos no topo: Novo recibo, Despesa e Orçamento.
+
+
+CLIENTES POR LETRA
+------------------
+Na aba Clientes, "Todos os clientes" tem uma fileira de letras (A–Z). Toque numa letra para ver
+só os nomes dela; letras sem cliente ficam apagadas. "Todos" mostra a lista inteira. Com mais
+de 15 clientes a lista começa fechada (escolha uma letra). A busca por nome, telefone ou CPF
+continua e procura em todos.
+
+
+CADASTROS UNIFICADOS
+--------------------
+As abas Clientes e Profissionais e Locais viraram uma só: Cadastros, com três divisões:
+Clientes; Espaços (igrejas, recepções, locais de pré-wedding e making of); e Fornecedores e
+equipe (cerimonialistas, storymakers e fotógrafos). Os dados são os mesmos de antes.
+
+
+FINANCEIRO + RESULTADOS UNIFICADOS
+----------------------------------
+A aba Resultados foi unida ao Financeiro, que tem duas divisões no topo: "Resumo do mês"
+(cartões, gráfico de 6 meses, cobranças, quem deve) e "Resultados do ano" (totais do ano,
+gráficos por mês, por pacote, origem dos clientes, categoria de serviço, despesas e lucro,
+com as tabelas detalhadas no fim).
+
+POSTAGEM ANIMADA (MP4)
+- Aba Postagem > Exportar: marque "Postagem animada". Cada foto entra com uma animação sorteada
+  (surgir, deslizar, zoom, girar, cortina). "Sortear animações" muda o sorteio; "Ver animação" mostra na tela.
+- "Segundos por postagem" vale para todas as páginas; "Só esta página" muda o tempo apenas da página atual.
+- Formato MP4 gera um vídeo por página (30 quadros/s, até 1920 px). No programa instalado usa o FFmpeg
+  (o mesmo da aba Vídeo). Sem o programa, o navegador grava em tempo real (MP4 ou WebM, conforme o navegador).
+- JPG/PNG continuam saindo como imagem parada. Salvar na pasta do projeto grava o MP4 em Stories.
+
+TRANSIÇÕES DO EDITOR DE VÍDEO: PRÉVIA E ARRASTAR E SOLTAR
+- Vídeo > lateral esquerda > aba "Transições": cada efeito mostra uma miniatura animada ao passar o mouse,
+  e uma prévia maior no topo usa os quadros reais dos clipes vizinhos (ou A e B de exemplo).
+- Arraste o efeito e solte no encontro entre dois clipes da linha do tempo (aparecem bolinhas ⇄ / ✦ nesses pontos).
+  "Corte seco" remove a transição. Clicar no efeito continua aplicando no clipe selecionado.
+- A prévia na tela é uma aproximação feita no navegador; o resultado final é o do FFmpeg ao exportar.
+
+DOWNLOAD DAS POSTAGENS NA PASTA STORIES
+- No programa instalado, os botões "Baixar esta página", "Baixar todas" e "Baixar marcadas" (e o MP4)
+  agora gravam direto na subpasta Stories da pasta do cliente (ou do projeto novo), sem abrir o download do navegador.
+- Se não houver pasta do cliente/projeto definida, ou fora do programa instalado, continua baixando pelo navegador.
+- Os arquivos saem soltos (um por página/tamanho), não mais em .zip.
+
+POSTAGEM: SEMPRE ABRE NA LISTA DE TUDO O QUE JÁ FOI FEITO
+- Ao tocar em "Postagem", abre primeiro a lista com todos os projetos já criados e, logo abaixo, os stories por casamento.
+- Toque no projeto desejado para abrir exatamente aquele. Se havia uma montagem aberta com alterações, ela é salva antes.
+- O botão "✎ Editor" volta à montagem que estava aberta.
+
+POSTAGEM: PROJETO ABRE DIRETO
+- Ao escolher um projeto na lista, a tela só muda quando ele terminou de carregar (aparece "Abrindo…"). Antes, aparecia por instantes
+  a última montagem aberta e depois trocava. Cliques repetidos durante o carregamento são ignorados.
+
+POSTAGEM: ABRE EXATAMENTE COMO FICOU
+- Ao voltar para a lista, o projeto fica guardado na memória (os 3 últimos). Abrir de novo é instantâneo: não relê as fotos
+  nem remonta nada; volta na mesma página, com as mesmas alterações e ajustes.
+- Só lê do disco o projeto que não está na memória (por exemplo, depois de fechar o programa).
+
+POSTAGEM: FECHAR PROJETO VOLTA PARA A LISTA
+- Dentro de um projeto, o botão "✕ Fechar projeto" (e a tecla Esc) salva e volta para a galeria de projetos de postagem.
+- Estando na galeria, "Fechar" (ou Esc) fecha a janela da Postagem.
+
+ABRIR A PASTA APÓS BAIXAR OU SALVAR
+- Depois de salvar na pasta do cliente (contratos, recibos, propostas etc.), na pasta Stories (imagens e vídeos) ou Galeria,
+  o programa abre essa pasta no Explorer. Vários arquivos seguidos abrem a pasta uma vez só.
+- Downloads feitos pelo navegador (CSV, .ics, .zip…) abrem a pasta Downloads do Windows. Se o navegador estiver configurado
+  para salvar em outro lugar ou perguntar onde salvar, a pasta aberta pode não ser a mesma.
+- Salvamentos automáticos em segundo plano (projetos, curadoria) não abrem pasta.
+
+BARRA DE CARREGAMENTO COM ESTIMATIVA DE TEMPO
+- Operações demoradas mostram uma barra no alto da tela, por cima de qualquer janela: porcentagem, tempo decorrido e
+  "faltam cerca de…" (a estimativa aparece depois de alguns segundos, quando já dá para calcular o ritmo).
+- Já usam a barra: ler fotos na Postagem, abrir projeto, salvar projeto (primeira vez, com fotos), exportar imagens e gerar vídeo MP4
+  (quadros, codificação). Galeria, curadoria, comprovantes e o editor de vídeo já tinham suas próprias barras.
+- Ações rápidas (contrato, recibo) seguem só com a mensagem rápida na tela.
+
+VÍDEOS SALVOS À MEDIDA QUE FICAM PRONTOS
+- Ao exportar vários MP4, cada vídeo é salvo (na pasta Stories ou baixado) assim que termina; não espera os outros.
+- Enquanto um vídeo é codificado pelo FFmpeg, o programa já desenha os quadros do próximo (até 2 codificações ao mesmo tempo).
+- Não gera mais o .zip com os vídeos: saem arquivos soltos.
+
+PLACA DE VÍDEO NOS MP4 DA POSTAGEM
+- A codificação do MP4 usa a placa de vídeo quando o FFmpeg consegue (NVIDIA NVENC, Intel Quick Sync, AMD AMF ou Apple).
+  A escolha segue a opção de aceleração do editor de vídeo (Automática por padrão; "Só processador" desliga).
+- Se a placa falhar ou não existir, o programa volta sozinho para o processador (libx264), sem erro.
+- Ao terminar, a mensagem mostra qual codificador foi usado.
+- A parte de desenhar os quadros é feita pelo navegador e já usa a placa quando ele permite.
+
+QUANTAS POSTAGENS/STORIES POR VÍDEO
+- Postagem > Exportar > Postagem animada: campo "Postagens/stories por vídeo".
+  1 = um vídeo para cada página (padrão); 3 = a cada 3 páginas vira 1 vídeo; 0 = todas num só vídeo.
+- As páginas entram em sequência, cada uma com o seu tempo (segundos por postagem). O texto abaixo do campo mostra
+  quantos vídeos serão gerados e o tempo total.
+- Arquivos de vários stories são nomeados com o intervalo (ex.: projeto-01a03-story-….mp4). A configuração é salva no projeto.
+
+NITIDEZ NA SAÍDA DESLIGADA POR PADRÃO
+- Postagem > Exportar > "Nitidez na saída" agora começa em "Nenhuma" (exporta mais rápido). As opções Leve, Média e Forte continuam lá.
+- Projetos já salvos mantêm a nitidez que tinham; para desligar neles, escolha "Nenhuma" uma vez.
+
+CANCELAR A EXPORTAÇÃO
+- Durante a exportação de imagens ou de vídeos, a barra de carregamento (no alto da tela) tem o botão "✕ Cancelar".
+  Ele aparece mesmo se você fechar a janela da Postagem: a exportação continua em segundo plano, e a barra fica sempre visível.
+- Ao cancelar, o desenho dos quadros para na hora e o FFmpeg em andamento é encerrado. Arquivos que já tinham terminado ficam
+  na pasta; o vídeo que estava sendo feito não é salvo. A mensagem informa quantos foram mantidos.
+
+EXPORTAÇÃO MAIS RÁPIDA, FILA E CONFIGURAÇÕES LEMBRADAS
+- MP4 mais rápido: depois que a animação de entrada termina, o programa não desenha mais quadros iguais; envia um e o servidor
+  repete. As fotos também são preparadas uma vez só por página (antes, a cada quadro). Num teste, cada vídeo de 6 s passou de
+  180 para cerca de 53 quadros enviados. As fotos continuam sendo lidas em tamanho original (qualidade mantida).
+- Fila de exportação: se você pedir outra exportação enquanto uma roda, ela entra na fila e aparece na barra do alto
+  ("Na fila"), com ✕ para tirar um item ou "limpar". A fila roda uma por vez. Se você trocar de projeto, o item da fila daquele
+  outro projeto é pulado, com aviso.
+- Configurações lembradas: formato, qualidade, nitidez, animação, segundos por postagem, stories por vídeo e tamanhos extras
+  ficam guardados e valem para os NOVOS projetos. Projetos já salvos mantêm as suas.
+
+TRANSIÇÕES: VER NO PLAYER E DETALHES CORRETOS
+- O vídeo exportado já aplicava as transições (conferido exportando vídeos e fotos com transições e medindo a duração e os quadros);
+  o que dava a impressão de "não aplicada" era o player do editor, que toca com corte seco, e o painel Detalhes, que mostrava
+  "fade" até redesenhar.
+- Novo: ao aplicar uma transição (clicando ou arrastando), o player mostra o efeito na hora, com os quadros reais dos dois clipes
+  (fim do anterior e começo do atual). Também há o botão "▶ Ver no meu vídeo" (aba Transições) e "▶ Ver" no clipe. Clique no
+  player para parar.
+- Detalhes do clipe agora mostram o nome e a duração da transição ("Cortina para a esquerda · 0,6 s") e atualizam na hora.
+- "Tocar tudo" continua cortando seco entre os clipes (é só a prévia); no arquivo exportado a transição aparece.
+
+TRANSIÇÕES AO TOCAR E BOLINHA ENTRE OS CLIPES
+- "Tocar tudo" agora mostra a transição de verdade: perto do fim de cada clipe, o clipe atual (ao vivo) se mistura com o primeiro
+  quadro do próximo, com o efeito e a duração escolhidos. O clipe seguinte continua de onde a transição terminou (igual ao
+  vídeo exportado). Clique no player durante o efeito para escondê-lo. A prévia usa só o primeiro quadro do próximo clipe,
+  então é uma aproximação; o arquivo exportado usa o vídeo inteiro.
+- A bolinha amarela entre dois clipes agora é clicável: ▶ Ver a transição, 🔀 Trocar a transição, ✕ Remover a transição (corte seco),
+  🗑 Apagar o clipe antes ou depois da bolinha (pede confirmação; o arquivo original não é apagado). Bolinha amarela = tem transição.
+
+TRANSIÇÕES CRIATIVAS (68 no total)
+- Novas do ffmpeg: portas fechando, cantos (superior/inferior), diagonais, fatias inversas, cobrir/revelar em todas as direções,
+  fusão rápida/lenta e "vento" (4 direções).
+- Efeitos especiais (marcados com ✨): Coração, Flor abrindo, Redemoinho, Ondulação (água), Zoom explosivo, Glitch digital,
+  Girar e ampliar, Persianas, Quadrados (xadrez) e Bolhas. Aparecem na mesma lista, com prévia ao passar o mouse, arrastar e soltar
+  entre os clipes e "Ver no meu vídeo".
+- Atenção: os efeitos ✨ são calculados pixel a pixel pelo ffmpeg (um processador por vez), então a exportação fica mais lenta
+  SÓ durante a transição (algo como 1 a 3 segundos de processamento por quadro em 1080x1920). Prefira durações curtas (0,6 a 1 s).
+  A GPU não acelera esse trecho. As demais transições continuam rápidas.
+- A prévia no editor é uma aproximação feita no navegador; o vídeo exportado usa as mesmas contas, mas pode diferir um pouco nas bordas.
+
+LEGENDA: ERRO "open() got an unexpected keyword argument 'metadata_errors'"
+- Vinha da biblioteca que baixa o modelo de voz (huggingface_hub) em alguns Pythons. Agora, se o download normal falhar, o programa
+  baixa os arquivos do modelo direto (pasta "modelos-voz/manual-<modelo>" dentro dos dados) e abre de lá. Precisa de internet só na
+  primeira vez. Se ainda der erro, anote a mensagem e a versão do Python (python --version).
+- Se a legenda falhar, o aviso agora mostra também o arquivo e a linha onde o erro aconteceu, e o erro completo fica em
+  "erro-legenda.txt" na pasta de dados. A transcrição também tenta de novo sem o filtro de silêncio se esse filtro falhar.
+
+EDITOR DE VÍDEO: BARRA LATERAL ENXUTA
+- A barra da esquerda agora tem só as abas essenciais: Mídia, Áudio, Texto e Transições, mais uma aba "⋯ Mais".
+- Em "Mais" ficam: Ajustes do clipe (o antigo painel da direita, com Detalhes e Ajustes), Efeitos, Filtros, Stickers e Modelos.
+- O painel da direita foi removido; o reprodutor ocupa o espaço. Ao abrir "Ajustes do clipe" a barra alarga sozinha (e volta ao tamanho
+  anterior ao sair). Você ainda pode arrastar a borda para alargar.
+
+EDITOR DE VÍDEO: LAYOUT ESTILO CAPCUT
+- Esquerda: todas as abas em uma linha só (Mídia, Áudio, Texto, Stickers, Efeitos, Transições, Filtros, Modelos) com o conteúdo embaixo.
+- Centro: "Player" com os controles. Direita: Detalhes/Ajustes do clipe selecionado. Embaixo: ferramentas e linha do tempo.
+- Painéis separados com cantos arredondados em fundo escuro. Isto substitui o layout "Mais" da versão anterior.
+
+EDITOR DE VÍDEO: PAINEL ESTILO CAPCUT
+- Esquerda: abas Mídia, Áudio, Texto, Stickers, Efeitos, Transições, Legendas, Filtros e Modelos.
+- Direita: abas Vídeo | Animação | Ajuste | Detalhes | Projeto.
+  * Vídeo: ferramentas do clipe, trecho e velocidade, transformar (tamanho, espelhar), transição de entrada, estabilizar, áudio, silêncios e sobreposição.
+  * Animação: Entrada, Saída (surgir/sumir com tempos prontos) e Combinação (movimento das fotos). Por enquanto são poucas opções.
+  * Ajuste: look (LUT), predefinições e sliders com caixa numérica: Temp, Matiz, Saturação, Exposição, Contraste, Destacar, Sombra,
+    Brancos, Pretos, Nitidez, Desfoque, Granulado e Vinheta. Botões: Copiar ajustes, Colar neste, Aplicar a tudo; ⟲ zera o clipe.
+    Matiz, Destacar, Sombra, Brancos e Pretos são novos (valem na prévia e no vídeo exportado).
+  * Projeto: o painel antigo (formato, camadas, tempo, trilhas, legendas, molduras, texto, exportar).
+- Ainda não existem: Posição X/Y, Girar, Mistura (opacidade), HSL por cor, Curvas, Roda de cores, Máscara, Remover fundo e a
+  biblioteca de animações do CapCut.
+
+MENSAGEM PRONTA AO DAR BAIXA
+- Sempre que você registrar um pagamento (botão "Dar baixa" ou lendo um comprovante), abre uma janela com a mensagem pronta para o cliente:
+  valor recebido, data, forma, a quais parcelas se refere (várias de uma vez aparecem juntas), valor do contrato, pago até agora,
+  saldo e próxima parcela. Dá para editar o texto.
+- Botões: Copiar, Enviar pelo WhatsApp (abre a conversa do contratante com o texto pronto; precisa do WhatsApp cadastrado) e Gerar recibo (.docx).
+- Marque "Não mostrar mais esta mensagem ao dar baixa" para desligar neste aparelho.
+- Na importação de vários comprovantes de uma vez a janela não abre (para não abrir uma por pagamento).
+- Para rever a mensagem depois: em cada pagamento registrado (ficha do casamento, Financeiro) há o botão "💬 Mensagem", ao lado de "Recibo".
+
+ATUALIZAR O PROGRAMA
+- O zip de atualização NÃO traz mais a pasta "dados". Você pode extrair o zip por cima da pasta do programa, substituindo os arquivos:
+  só app.py, index.html, jszip.min.js, Iniciar.bat, iniciar.command, LEIA-ME.txt e dados_iniciais são trocados. Seus dados (pasta "dados") não são tocados.
+
+MENSAGEM DE BAIXA: AGORA MOSTRA A ENTRADA
+- A mensagem passou a trazer a linha "💵 Entrada: R$ X (paga em dd/mm/aaaa)", ou "(pendente)" / "(pago R$ X, falta R$ Y)", logo abaixo do valor do contrato.
+
+NOVO TIPO: ANIVERSÁRIO DE 15 ANOS (👑)
+- Em "+ Novo" aparece "Aniversário de 15 anos". Cadastro passo a passo: título (ex.: 15 anos da Maria), data e horário da festa, contratante
+  (pais ou debutante), convidados, cerimonialista, fotógrafos, local da festa, BOOK (ensaio antes da festa: sim/não, data, horário e local) e pacote.
+- O book entra sozinho na Agenda. Contrato próprio ("Cobertura fotográfica de festa de 15 anos"), com cláusula do book e local da festa/book.
+- Mensagens de pós-venda (aniversário do evento), relatório para fotógrafos e orçamento rápido já funcionam para este tipo.
+- Postagem: modelos "Princesa", "Festa de gala" e "Sonho de debutante".
+- Pacotes: a categoria "Aniversário de 15 anos" começa VAZIA. Cadastre em Pacotes > Novo pacote (escolha a categoria).
+
+==================================================
+PACOTES DE 15 ANOS E CAMPOS OPCIONAIS
+==================================================
+- Na categoria "Aniversário de 15 anos" da aba Pacotes entram sozinhos (uma vez só):
+  15 anos Simples (R$ 1.300), 15 anos Plus (R$ 1.900), 15 anos Premium (R$ 2.500),
+  com os itens, horas e meses de Drive da proposta. O "10 x" vai escrito na lista de itens.
+- No cadastro de 15 anos NENHUM campo é obrigatório: todos têm o botão "Pular".
+- Os serviços extras (Ensaio, Making Of, Videomaker, Storymaker) NÃO foram cadastrados.
+
+==================================================
+INICIAR.BAT ABRINDO OUTRO PROGRAMA (CORRIGIDO)
+==================================================
+- O sistema usa a porta 8765. Se outro programa seu já usava essa porta, o Iniciar.bat abria
+  o outro programa em vez do sistema. Agora ele confere se quem responde é o sistema; se não for,
+  usa a próxima porta livre (8766, 8767...) e avisa na janela preta.
+- Se o endereço mudar, o navegador pode pedir de novo coisas guardadas só nele (ex.: "Não mostrar mais").
+  Os dados do sistema ficam na pasta dados e não mudam.
