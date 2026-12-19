@@ -22,7 +22,7 @@ O zip tem a pasta `programa/` (app.py, index.html...). Não leva Python, não le
 1. Edite `programa/` e aumente `VERSAO` em `programa/app.py`.
 2. `python ferramentas/publicar.py --notas "O que mudou"` gera `atualizacao/versao.json` e o zip.
 3. Faça commit e push. Quem já tem o programa recebe o aviso.
-4. Setup.exe (só quando mudar o instalador ou o Python): `python ferramentas/publicar.py --setup python-3.12.8-embed-amd64.zip --makensis <makensis>` e anexe `dist/*.exe` a um Release (passa de 100 MB, limite do GitHub para arquivos no repositório).
+4. Setup.exe (só quando mudar o instalador ou o Python; no Linux rode com NSISDIR apontando para a pasta do NSIS): `python ferramentas/publicar.py --setup python-3.12.8-embed-amd64.zip --makensis <makensis>` e anexe `dist/*.exe` a um Release.
 
 ## Rodar sem instalar
 

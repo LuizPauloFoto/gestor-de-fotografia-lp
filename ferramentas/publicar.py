@@ -8,7 +8,7 @@
 
   python ferramentas/publicar.py --setup python-3.12.8-embed-amd64.zip --makensis /caminho/makensis
       além disso monta o Python embutido e gera dist/Gestao-Casamentos-LP-Setup-<versao>.exe
-      (o Setup passa de 100 MB? então não vai no repositório: anexe a um Release no GitHub).
+      (anexe a um Release no GitHub).
 """
 import argparse, json, os, re, shutil, subprocess, sys, tempfile, zipfile
 from pathlib import Path

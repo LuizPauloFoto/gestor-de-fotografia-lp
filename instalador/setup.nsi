@@ -58,9 +58,9 @@ Section "Instalar"
   File "..\build\icon.ico"
   WriteUninstaller "$INSTDIR\Desinstalar.exe"
   SetOutPath "$INSTDIR\programa"
-  CreateShortcut "$DESKTOP\${APP}.lnk" "$INSTDIR\python\python.exe" '"$INSTDIR\programa\app.py"' "$INSTDIR\icon.ico" 0 SW_SHOWMINNOACTIVE
+  CreateShortcut "$DESKTOP\${APP}.lnk" "$INSTDIR\python\python.exe" '"$INSTDIR\programa\app.py"' "$INSTDIR\icon.ico" 0 SW_SHOWMINIMIZED
   CreateDirectory "$SMPROGRAMS"
-  CreateShortcut "$SMPROGRAMS\${APP}.lnk" "$INSTDIR\python\python.exe" '"$INSTDIR\programa\app.py"' "$INSTDIR\icon.ico" 0 SW_SHOWMINNOACTIVE
+  CreateShortcut "$SMPROGRAMS\${APP}.lnk" "$INSTDIR\python\python.exe" '"$INSTDIR\programa\app.py"' "$INSTDIR\icon.ico" 0 SW_SHOWMINIMIZED
   WriteRegStr HKCU "Software\GestaoCasamentosLP" "InstallDir" "$INSTDIR"
   WriteRegStr HKCU "${UNKEY}" "DisplayName" "${APP}"
   WriteRegStr HKCU "${UNKEY}" "DisplayVersion" "${VER}"
